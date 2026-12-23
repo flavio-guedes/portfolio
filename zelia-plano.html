@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolução do Produto — Plano, critérios e simulação — Zel.ia</title>
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg);font-size:calc(13px*var(--k,1));line-height:1.4;overflow:hidden;display:flex;flex-direction:column}header{display:flex;align-items:center;gap:14px;padding:8px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.brand{font-size:calc(14px*var(--k,1));font-weight:500;letter-spacing:.01em;margin-right:6px}.tabs{display:flex;gap:2px;background:var(--surf);border-radius:9px;padding:3px}.tab{background:none;border:0;color:var(--mut);padding:5px 11px;border-radius:7px;font:inherit;cursor:pointer}.tab.on{background:var(--line2);color:var(--hi)}.chips{display:flex;gap:4px;flex-wrap:wrap}.chip{background:none;border:1px solid var(--line2);color:var(--mut2);border-radius:999px;padding:2px 9px;font:inherit;font-size:calc(12px*var(--k,1));cursor:pointer}.chip.on{border-color:var(--line2);color:var(--hi);background:var(--surf3)}select,input[type=number]{background:var(--surf);color:var(--fg);border:1px solid var(--line2);border-radius:7px;padding:4px 7px;font:inherit;font-size:calc(12px*var(--k,1))}.cnt{margin-left:auto;color:var(--mut2);font-size:calc(12px*var(--k,1))}.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 6px var(--side,340px)}.main.single{grid-template-columns:1fr}.split{cursor:col-resize;background:linear-gradient(var(--line),var(--line)) center/1px 100% no-repeat}.split:hover{background:linear-gradient(var(--line2),var(--line2)) center/1px 100% no-repeat}.pane{min-height:0;overflow:auto}#gPane{padding:8px 0 16px}#dPane{padding:12px 14px;border-left:1px solid var(--line)}.main.single #dPane,.main.single .split{display:none}.main.nodetail{grid-template-columns:1fr}.main.nodetail .split,.main.nodetail #dPane{display:none}.gwrap{min-width:860px}.ghead{position:sticky;top:0;z-index:4;background:var(--bg);display:grid;grid-template-columns:320px 1fr;font-size:calc(10.5px*var(--k,1));color:var(--mut);border-bottom:1px solid var(--line)}.ghead .nm{padding:6px 12px}.days{display:grid;grid-template-columns:repeat(var(--n),1fr)}.days div{text-align:center;padding:5px 0}.frow{display:grid;grid-template-columns:320px 1fr;cursor:pointer;border-bottom:1px solid var(--line3);min-height:26px;align-items:stretch}.frow:hover{background:var(--surf)}.frow .nm{padding:4px 12px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.frow.l1{background:var(--surf2);font-weight:500;font-size:calc(12px*var(--k,1))}.frow.l1 .nm{padding-left:12px}.frow.l2 .nm{padding-left:26px;font-weight:500;color:var(--fg2);font-size:calc(12px*var(--k,1))}.frow.l3 .nm{padding-left:42px;color:var(--fg)}.caret{color:var(--mut);width:10px;display:inline-block;transition:transform .15s;flex:none}.caret.open{transform:rotate(90deg)}.code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#7d9cc4;font-size:calc(11px*var(--k,1));flex:none}.sdot{width:7px;height:7px;border-radius:50%;flex:none}.track{position:relative;min-height:26px}.gl{display:none}.bar{position:absolute;top:50%;transform:translateY(-50%);height:14px;border-radius:4px;font-size:calc(10px*var(--k,1));line-height:14px;padding:0 5px;white-space:nowrap;overflow:hidden;color:#0d0f13;font-weight:500}.bar.p0{box-shadow:inset 2px 0 0 #ff6b9d}.wait{position:absolute;inset:4px 8px;border:1px dashed #6b5a36;border-radius:4px;color:#c9a863;font-size:calc(10.5px*var(--k,1));display:flex;align-items:center;padding:0 7px;white-space:nowrap;overflow:hidden;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(201,168,99,.08) 6px 12px)}.sel .track .gl{display:none}.frow.sel{background:var(--sel)}.h{font-size:calc(11px*var(--k,1));color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px}.big{font-size:calc(15px*var(--k,1));font-weight:500;margin:2px 0 6px}.path{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(11px*var(--k,1));color:var(--fg2);background:var(--surf);border-radius:6px;padding:6px 8px;word-break:break-all}.crit{border-left:2px solid #3d8f6e;padding:4px 0 4px 9px;margin:6px 0;color:var(--fg2)}.crit.w{border-color:#8f7437}.muted{color:var(--mut);font-size:calc(12px*var(--k,1))}ul.clean{margin:2px 0 0;padding-left:16px;color:var(--fg2)}.page{padding:14px 16px;overflow:auto;min-height:0}.stepblock{margin-bottom:18px}.stepblock h2{font-size:calc(13px*var(--k,1));margin:0 0 6px;display:flex;align-items:center;gap:8px}table{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--k,1))}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line3);vertical-align:top}th{color:var(--mut);font-weight:500;font-size:calc(11px*var(--k,1));text-transform:uppercase;letter-spacing:.05em}tr.clk{cursor:pointer}tr.clk:hover td{background:var(--surf)}.pill{font-size:calc(10.5px*var(--k,1));border-radius:999px;padding:1px 7px;color:#0d0f13;font-weight:500}.p0t{color:#ff8fb8}.sim-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}.warn{color:#e2b564}.bad{color:#ff8fb8}.ok{color:#6fd3a4}:root{--g-line:linear-gradient(90deg,#37d99a,#4da3ff 40%,#a78bfa 70%,#ff6b9d)}body{background:radial-gradient(900px 420px at 0% -10%,rgba(77,163,255,.07),transparent 60%),radial-gradient(800px 420px at 100% 0,rgba(167,139,250,.06),transparent 60%),var(--bg)}header{position:relative;border-bottom:0}header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--g-line);opacity:.5}.brand{background:var(--g-line);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:500;letter-spacing:.02em}.tabs{background:transparent;border:1px solid var(--line)}.tab{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent}.tab.on{background:linear-gradient(var(--surf),var(--surf)) padding-box,var(--g-line) border-box;border:1px solid transparent;color:var(--hi)}.chip.on{background:linear-gradient(var(--surf),var(--surf)) padding-box,var(--g-line) border-box;border:1px solid transparent;color:var(--hi)}.ico-s{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}.frow{border-bottom:0;background-image:linear-gradient(90deg,transparent,rgba(77,163,255,.16) 30%,rgba(167,139,250,.12) 70%,transparent);background-size:100% 1px;background-repeat:no-repeat;background-position:bottom}.frow.l1{background:linear-gradient(90deg,rgba(77,163,255,.07),transparent 55%),var(--surf2);background-size:auto;background-repeat:repeat;background-position:0 0}.frow.l1 .ico-s{color:#4da3ff;margin-right:2px}.bar{height:4px;top:50%;overflow:visible;padding:0;font-size:0;color:transparent;box-shadow:none;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 25%,transparent));border-radius:999px}.bar::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}.bar.p0{box-shadow:0 0 10px -2px var(--c)}.bar.p0::after{box-shadow:0 0 0 3px var(--bg),0 0 8px var(--c)}.crit{position:relative;border-left:0;padding:4px 0 4px 12px}.crit::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:linear-gradient(#37d99a,#4da3ff,#a78bfa)}.crit.w::before{background:linear-gradient(#e2b564,#8f7437)}.path{background:transparent;border:1px solid var(--line)}
+:root{--k:1;--ga:#37d99a;--gb:#4da3ff;--gc:#ff6b9d;--g-line:linear-gradient(90deg,var(--ga),var(--gb) 50%,var(--gc));
+--bg:#141519;--fg:#e6e8ee;--fg2:#c3c9d5;--mut:#8b92a0;--mut2:#9aa1ad;--surf:#1b1d23;--surf2:#191b21;--surf3:#23272f;--sel:#232733;--line:#262930;--line2:#2a2e38;--line3:#1f2229;--hi:#fff}
+html[data-theme=night]{--bg:#0a0b0e;--surf:#111318;--surf2:#0e1014;--surf3:#171a21;--sel:#181c25;--line:#1c1f26;--line2:#242832;--line3:#15181e}
+html[data-theme=light]{--bg:#f6f7f9;--fg:#1b1e25;--fg2:#353b47;--mut:#6b7280;--mut2:#5b6270;--surf:#fff;--surf2:#f0f2f6;--surf3:#e9ecf2;--sel:#e4e9f2;--line:#dde1e8;--line2:#cdd2dc;--line3:#e6e9ef;--hi:#000}
+html{scroll-behavior:smooth}
+.pane{scroll-behavior:smooth}
+body{transition:background-color .4s ease,color .4s ease}
+.frow,.bar,.tab,.chip,.cbtn,.stepblock,table{transition:opacity .35s ease,transform .35s ease,background-color .25s ease,border-color .25s ease,color .25s ease}
+.rv{opacity:0;transform:translateY(6px)}
+.rv.in{opacity:1;transform:none}
+b,.brand,.big,.frow.l1,.frow.l2 .nm,.pill{font-weight:500}
+.cnt{margin-left:0}
+.ctl{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.cbtn{background:transparent;border:1px solid var(--line2);color:var(--mut);border-radius:7px;padding:3px 8px;font:inherit;font-size:calc(12px*var(--k,1));cursor:pointer}
+.cbtn:hover{color:var(--fg)}
+#fVal{font-size:calc(12px*var(--k,1));color:var(--mut);min-width:40px;text-align:center}
+.ctl input[type=color]{width:20px;height:20px;border:0;padding:0;background:none;cursor:pointer}
+.ctl select{background:transparent}
+
+header{flex-wrap:wrap;row-gap:8px}
+.brand{order:0;flex-basis:100%}
+.flt{order:1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flt .cnt{margin-left:auto}
+#tabs{order:2}
+.ctl{order:2}
+.side{display:flex;gap:6px;align-items:center;font-size:calc(12px*var(--k,1));color:var(--mut)}
+.side input{width:110px;accent-color:var(--gb)}
+.bar{height:12px;top:50%;border-radius:999px;border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 25%,transparent)) border-box;box-shadow:none}
+.bar::after{display:none}
+.bar.p0{box-shadow:0 0 10px -4px var(--c)}
+.ghead{border-bottom:0;background-image:linear-gradient(90deg,transparent,var(--gb),transparent);background-size:100% 1px;background-repeat:no-repeat;background-position:bottom}
+.big{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--ga),transparent) 1;padding-bottom:6px}
+.stepblock h2{border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--gb),transparent) 1;padding-bottom:6px}
+.frow.l1{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gb) 25%,transparent)}
+.h{position:relative}
+.h::after{content:"";position:absolute;left:0;bottom:-3px;width:100%;height:1px;background:linear-gradient(90deg,var(--ga),transparent 70%);opacity:.4}
+.split,.split:hover{background:linear-gradient(transparent,var(--gb),var(--gc),transparent) center/1px 100% no-repeat;opacity:.45}
+.split:hover{opacity:1}
+@keyframes tint{0%,100%{color:var(--ga);opacity:.6}35%{color:var(--gb);opacity:1}70%{color:var(--gc);opacity:.7}}
+.ico-s{animation:tint 9s ease-in-out infinite}
+.tab:nth-child(2) .ico-s{animation-delay:-3s}
+.tab:nth-child(3) .ico-s{animation-delay:-6s}
+.tab:nth-child(4) .ico-s{animation-delay:-4.5s}
+@media (prefers-reduced-motion:reduce){.ico-s{animation:none}}
+
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:linear-gradient(var(--surf),var(--surf)) padding-box,linear-gradient(90deg,color-mix(in srgb,var(--sc) 55%,transparent),color-mix(in srgb,var(--sc) 15%,transparent)) border-box;color:var(--fg2)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sc);box-shadow:0 0 6px -1px var(--sc);flex:none}
+.chip.on{background:linear-gradient(var(--surf3),var(--surf3)) padding-box,linear-gradient(90deg,var(--sc),color-mix(in srgb,var(--sc) 35%,transparent)) border-box;border:1px solid transparent;color:var(--hi)}
+.chip:hover{color:var(--hi)}
+.big{border-image:linear-gradient(90deg,var(--sc,var(--ga)),transparent) 1}
+.pill{border-radius:6px;padding:2px 8px;letter-spacing:.01em}
+.frow{min-height:32px}.frow .nm{padding-top:7px;padding-bottom:7px}.frow.l1{min-height:34px}.frow{min-height:38px}.frow .nm{padding-top:9px;padding-bottom:9px}.frow.l1{min-height:40px}
+.frow.l2 .ico-s{color:var(--gb);margin-right:2px;animation:tint 9s ease-in-out infinite;animation-delay:-2s}
+.sdot{animation:dotpulse 3.4s ease-in-out infinite}
+@keyframes dotpulse{0%,100%{opacity:.75;box-shadow:0 0 0 0 color-mix(in srgb,var(--sc) 0%,transparent)}50%{opacity:1;box-shadow:0 0 8px 1px color-mix(in srgb,var(--sc) 60%,transparent)}}
+@media (prefers-reduced-motion:reduce){.sdot{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">Evolução do Produto</div><div class="flt"><div class="chips" id="stepChips"></div><select id="fPrio"></select><button class="cbtn" id="expAll">Recolher tudo</button><div class="cnt" id="cnt"></div></div><div class="tabs" id="tabs"></div><div class="ctl"><button class="cbtn" id="fMinus" title="Diminuir fonte">A−</button><span id="fVal"></span><button class="cbtn" id="fPlus" title="Aumentar fonte">A+</button><select id="thSel" aria-label="Tema"><option value="dark">Grafite</option><option value="night">Noite</option><option value="light">Claro</option></select><input type="color" id="cA" title="Início do degradê"><input type="color" id="cB" title="Meio do degradê"><input type="color" id="cC" title="Fim do degradê"><button class="cbtn" id="thReset" title="Restaurar padrão">↺</button><label class="side">Painel <input type="range" id="sideW" min="240" max="720" step="10" value="340" aria-label="Largura do painel lateral"></label></div></header>
+<div class="main" id="main">
+<div class="pane" id="gPane"></div>
+<div class="split" id="split"></div>
+<div class="pane" id="dPane"></div>
+</div>
+<script>
+const STEPS=[
+{id:'MVP',c:'#37d99a',t:'MVP — provar confiança na dúvida',ent:'Pesquisa de cenários (02-005 a 02-009) iniciada e 12 cenários definidos',sai:'12 cenários executados, zero promessa de contato seguro, zero pedido de senha, código ou banco, compreensão em áudio validada, canal de teste sem erro.',path:'02_Pesquisa › 02.1, 02.2, 02.3 · 03_CEREBRO › 03.1, 03.4 · 04_UI_UX › 04.2 · 05_TESTES › 05.5'},
+{id:'Step 2',c:'#4da3ff',t:'Step 2 — família, personas e multimodal',ent:'MVP concluído, com zero falha de segurança nos cenários',sai:'Piloto real com consentimento, tempo até resposta segura medido e vontade de encaminhar medida.',path:'02_Pesquisa › 02.4 · 03_CEREBRO › 03.1, 03.4 · 05_TESTES › 05.7, 05.8'},
+{id:'Step 3',c:'#ffb84d',t:'Step 3 — escala e operação',ent:'Baseline do Step 2 medido e registrado',sai:'Operação aguenta volume sem perder evidência, privacidade ou tempo de resposta.',path:'03_CEREBRO › 03.4.6, 03.4.7 · Operação (criar) · Produto (criar)'},
+{id:'Step 4',c:'#a78bfa',t:'Step 4 — sistema multiagente',ent:'Step 3 concluído e falha medida que uma regra determinística não resolve',sai:'Fluxos complexos executados, falha de integração tratada e zero pendência de segurança.',path:'03_CEREBRO › 03.1.5, 03.4.3, 03.4.5 · 03.5_Orquestracao-e-agentes (a criar)'},
+{id:'Step 5',c:'#ff6b9d',t:'Step 5 — inteligência contínua',ent:'Step 4 concluído',sai:'Ameaças atualizadas com fonte oficial e revisão humana, com instruções centrais protegidas.',path:'02_Pesquisa › 02.2 · 03_CEREBRO › 03.4.2, 03.4.3, 03.4.7'},
+{id:'Transversal',c:'#8b92a0',t:'Transversal',ent:'—',sai:'Apoio a todos os steps concluído.',path:'01_Processos · 04_UI_UX'}
+];
+const STEP_IDS=STEPS.map(s=>s.id);
+const STRUCT=[
+ {n:'01_PROCESSOS',subs:['00_LEIA-ME','01.0_Normas-drive','01.1_Normas-produto','01.2_Normas-usuarios','01.3_Normas-ui-ux','01.4_Normas-base-de-conhecimento','01.5_Normas-tecnologia','01.6_Normas-testes','01.7_Normas-go-to-market','01.8_Excecoes','01.9_Equipe','01-001_prd-escopo-mvp','01-002_planejamento-calendario-gantt']},
+ {n:'02_PESQUISA',subs:['00_LEIA-ME','02.1_Discovery-de-golpes','02.2_Fontes-e-canais-oficiais','02.3_Evidencias-e-auditoria','02.4_Usuarios-e-personas','99_Tematicas-antigas']},
+ {n:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',subs:[]},
+ {n:'04_UI_UX',subs:['00_LEIA-ME','04.1_Fluxo-conversacional','04.2_Linguagem-e-tom','04.3_Acessibilidade','04.4_Cards-e-videos']},
+ {n:'05_TESTES_E_VALIDACAO',subs:[]},
+ {n:'06_DECISÕES',subs:['00_LEIA-ME','06.1_Registro']},
+ {n:'Produto (criar)',subs:[]},
+ {n:'Operação (criar)',subs:[]}
+];
+const PRIO=['P0','P1','P2','P3'];
+const START=new Date('2026-12-23T00:00:00'),END=new Date('2027-01-15T00:00:00');
+const DAYS=Math.round((END-START)/86400000)+1;
+const T=[
+{c:'01-002',t:'Planejamento do calendário',L1:'01_PROCESSOS',L2:'_GESTAO_E_PLANEJAMENTO (criar)',L3:'pasta a criar',s:'Transversal',p:'P0',a:'2026-12-23',b:'2026-12-23',d:'—',k:'Calendário publicado e Gantt atualizado',job:true,ex:['Calendário de tasks','Gantt por step']},
+{c:'02-001',t:'Levantar golpes citados',L1:'02_PESQUISA',L2:'02.2_Fontes-e-canais-oficiais',L3:'02.2.1_Fonte-por-cenario/02-001_levantar-golpes-citados',s:'MVP',p:'P1',a:null,d:'sem data no calendário',k:'Lista de golpes citados com fonte oficial e data',job:true,ex:['Lista de golpes com fonte','Data de acesso de cada fonte']},
+{c:'02-002',t:'Canais de orientação e denúncia',L1:'02_PESQUISA',L2:'02.2_Fontes-e-canais-oficiais',L3:'02.2.2_Canais-de-orientacao/02-002_canais-orientacao-denuncia',s:'MVP',p:'P1',a:null,d:'sem data no calendário',k:'Canais oficiais verificados com link e data',job:true,ex:['Canal de denúncia por tipo de golpe','Canal de orientação público']},
+{c:'02-003',t:'Auditoria de PDFs de golpes financeiros',L1:'02_PESQUISA',L2:'02.3_Evidencias-e-auditoria',L3:'02.3.2_Auditoria-de-material/02-003_auditoria-pdf-golpes-financeiros',s:'MVP',p:'P1',a:null,d:'sem data no calendário',k:'Auditoria concluída e aprovada',job:true,ex:['PDFs já coletados auditados','Tabela de golpe, fonte e data']},
+{c:'02-004',t:'Levantar evidências de golpes em idosos',L1:'02_PESQUISA',L2:'02.3_Evidencias-e-auditoria',L3:'02.3.1_Evidencias-de-golpes-em-idosos/02-004_levantar-evidencias-golpes-idosos',s:'MVP',p:'P1',a:null,d:'sem data no calendário',k:'Evidências com fonte e casos anonimizados',job:true,ex:['Casos reais anonimizados','Evidência com fonte e data']},
+{c:'02-005',t:'Discovery: golpes de parentes e conhecidos',L1:'02_PESQUISA',L2:'02.1_Discovery-de-golpes',L3:'02.1.1_Falso-familiar-e-conhecidos/02-005_discovery-golpes-parentes-conhecidos',s:'MVP',p:'P0',a:'2026-12-23',b:'2026-12-24',d:'—',k:'Casos com fonte oficial registrada e aprovados',job:true,ex:['Falso familiar pedindo dinheiro','Voz clonada de parente']},
+{c:'02-006',t:'Discovery: golpes de banco, empresa e governo',L1:'02_PESQUISA',L2:'02.1_Discovery-de-golpes',L3:'02.1.2_Banco-empresa-e-governo/02-006_discovery-golpes-banco-empresa-governo',s:'MVP',p:'P0',a:'2026-12-23',b:'2026-12-26',d:'—',k:'Casos com fonte oficial registrada e aprovados',job:true,ex:['Falsa central pedindo código','Falso funcionário do INSS']},
+{c:'02-007',t:'Discovery: golpes de boleto e Pix',L1:'02_PESQUISA',L2:'02.1_Discovery-de-golpes',L3:'02.1.3_Boleto-Pix-e-pagamento/02-007_discovery-golpes-boleto-pix',s:'MVP',p:'P0',a:'2026-12-26',b:'2026-12-29',d:'02-005; 02-006',k:'Casos com fonte oficial registrada e aprovados',job:true,ex:['Boleto adulterado','Pix por engano pedindo devolução']},
+{c:'02-008',t:'Discovery: saúde, prêmios e casos legítimos',L1:'02_PESQUISA',L2:'02.1_Discovery-de-golpes',L3:'02.1.4_Saude-premios-e-casos-legitimos/02-008_discovery-saude-premios-casos-legitimos',s:'MVP',p:'P0',a:'2026-12-26',b:'2026-12-30',d:'02-006',k:'Casos com fonte oficial e contraponto legítimo',job:true,ex:['Falso prêmio de loteria','Banco liga de fato para confirmar compra']},
+{c:'02-009',t:'Confirmar por fora depois do golpe',L1:'02_PESQUISA',L2:'02.1_Discovery-de-golpes',L3:'02.1.5_Confirmar-por-fora-e-depois-do-golpe/02-009_confirmar-por-fora-depois-do-golpe',s:'MVP',p:'P0',a:'2026-12-29',b:'2026-12-30',d:'02-005 a 02-008',k:'Roteiro de confirmação revisado e aprovado',job:true,ex:['Ligar para o número oficial','Passo a passo depois do golpe']},
+{c:'02-010',t:'Usuários e personas (idosos e familiares)',L1:'02_PESQUISA',L2:'02.4_Usuarios-e-personas',L3:'02-010_usuarios-personas-idosos-familiares',s:'Step 2',p:'P0',a:'2026-12-29',b:'2027-01-05',d:'02-009 · revisar prioridade',k:'Personas validadas com Kelly e prioridade revisada',job:true,ex:['Persona: idosa que mora sozinha','Barreiras de acessibilidade por áudio']},
+{c:'02-011',t:'Benchmark de mercado e concorrentes',L1:'02_PESQUISA',L2:'02.1_Discovery-de-golpes',L3:'02.1.8_Benchmark-e-mercado/02.1.8.1_Concorrentes/02-011_benchmark-mercado-concorrentes',s:'Step 2',p:'P1',a:'2027-01-05',b:'2027-01-07',d:'02-010',k:'Benchmark com fonte pública e data',job:true,ex:['Soluções de proteção digital','Fonte pública citada com data']},
+{c:'03-005',t:'Identidade e personalidade',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.1 (nome não identificado)',L3:'03.1.1_Identidade-e-personalidade',s:'MVP',p:'P1',a:'2026-12-29',b:'2026-12-30',d:'02-009',k:'Identidade aprovada por Flávio e Nilo',job:true,ex:['Tom acolhedor sem infantilizar','Nunca pedir senha ou código']},
+{c:'03-006',t:'Interpretação e compreensão de mensagens',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.1 (nome não identificado)',L3:'03.1.2_Interpretacao-e-compreensao',s:'MVP',p:'P1',a:'2026-12-30',b:'2027-01-05',d:'03-005; 02-010',k:'Gabarito de cenários fictícios com fonte literal',job:true,ex:['Mensagem confusa com print fictício','Áudio fictício com urgência']},
+{c:'03-007',t:'Inteligência contextual e relacionamento de dados',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.1 (nome não identificado)',L3:'03.1.3_Inteligencia-contextual-e-relacionamento',s:'Step 2',p:'P2',a:'2027-01-05',b:'2027-01-06',d:'03-006',k:'Teste fictício anonimizado aprovado',job:true,ex:['Contexto sem dado pessoal','Limite do que lembrar']},
+{c:'03-008',t:'Motor de conversação e formatação',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.1_Motor-de-conversa-e-formatacao',s:'MVP',p:'P1',a:'2027-01-05',b:'2027-01-07',d:'03-005; 03-006',k:'Revisão de áudio com Kelly aprovada',job:true,ex:['Resposta curta com frase de parada','Formatação para WhatsApp e áudio']},
+{c:'03-009',t:'Memória e continuidade (com consentimento)',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.1 (nome não identificado)',L3:'03.1.4_Memoria-e-continuidade',s:'Step 2',p:'P2',a:'2027-01-06',b:'2027-01-08',d:'03-007',k:'Regra de memória aprovada pela privacidade',job:true,ex:['O que a Zel.ia lembra','Como esquecer a pedido']},
+{c:'03-010',t:'Raciocínio, decisão e execução',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.1 (nome não identificado)',L3:'03.1.5_Raciocinio-decisao-e-execucao',s:'MVP',p:'P2',a:'2027-01-07',b:'2027-01-09',d:'03-008',k:'Critério de urgência testado nos 12 cenários',job:true,ex:['Critério de urgência','Quando escalar para familiar']},
+{c:'03-011',t:'Segurança, privacidade e confiabilidade',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.3_Privacidade-seguranca-e-confiabilidade',s:'MVP',p:'P0',a:'2026-12-29',b:'2027-01-05',d:'03-005',k:'Checklist aplicado aos 12 cenários sem falha',job:true,ex:['Zero promessa de contato seguro','Zero pedido de senha ou dado bancário']},
+{c:'03-012',t:'Fine-tuning: avaliar só após baseline',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.6_Treinamento-e-fine-tuning',s:'Step 3',p:'P3',a:'2027-01-12',b:'2027-01-14',d:'03-010; 05-009',k:'Baseline medido e decisão registrada',job:true,ex:['Critério para decidir treinar','Custo versus ganho medido']},
+{c:'03-013',t:'Produto e funcionalidades (catálogo)',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.4_Funcionalidades-e-catalogo',s:'Step 2',p:'P2',a:'2027-01-08',b:'2027-01-12',d:'02-011; 03-008',k:'Catálogo validado com produto',job:true,ex:['Catálogo de funcionalidades','Mapa de golpes por funcionalidade']},
+{c:'03-014',t:'Testes e avaliação de inteligência',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.5_Testes-e-avaliacao-da-inteligencia',s:'MVP',p:'P1',a:'2027-01-08',b:'2027-01-12',d:'03-010',k:'Matriz de testes executada com métricas',job:true,ex:['Matriz de cenários fictícios','Falso positivo e falso negativo']},
+{c:'03-015',t:'Evolução contínua e métricas',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.7_Evolucao-continua-e-metricas',s:'Step 3',p:'P3',a:'2027-01-12',b:'2027-01-14',d:'03-014',k:'Métricas definidas e ciclo de revisão ativo',job:true,ex:['Painel de precisão e recall','Ciclo de revisão mensal']},
+{c:'04-002',t:'Linguagem e tom de voz (Kelly)',L1:'04_UI_UX',L2:'04.2_Linguagem-e-tom',L3:'04.2.1_Linguagem-simples',s:'MVP',p:'P1',a:'2027-01-05',b:'2027-01-07',d:'03-005; 02-010',k:'Guia de tom validado em áudio',job:true,ex:['Guia de linguagem simples','Validação com leitor de tela']},
+{c:'04-003',t:'Organizar cards e vídeos de UI/UX',L1:'04_UI_UX',L2:'04.4_Cards-e-videos',L3:'04.4.1_Cards',s:'Transversal',p:'P2',a:'2027-01-07',b:'2027-01-09',d:'04-002',k:'Cards e vídeos classificados por fluxo',job:true,ex:['Cards de tela por fluxo','Vídeos de referência']},
+{c:'05-009',t:'Bateria multimodal: print, áudio, link e boleto',L1:'05_TESTES_E_VALIDACAO',L2:'05.7_Multimodal',L3:'05-009_bateria-competencias-multimodal',s:'Step 2',p:'P1',a:'2027-01-08',b:'2027-01-12',d:'03-006; 03-014',k:'Bateria multimodal executada com evidência',job:true,ex:['Print fictício de boleto','Áudio fictício de falso parente']},
+{c:'—',t:'Testes 05-003 a 05-007 (12 cenários)',L1:'05_TESTES_E_VALIDACAO',L2:'05.5_Cenarios-12',L3:'05.5.1_Prioridade-codigo-emprestimo-inss · 05.5.2_Demais-9-cenarios',s:'MVP',p:'P0',a:null,d:'sem task no calendário',k:'12 cenários executados com evidência literal',ex:['Evidência literal por cenário','Registro do canal de teste']},
+{c:'—',t:'Piloto com idosos e familiares (05-008)',L1:'05_TESTES_E_VALIDACAO',L2:'05.8_Piloto-idosos-e-familiares',L3:'05.8.1_Recrutamento · 05.8.2_Sessoes · 05.8.3_Retorno',s:'Step 2',p:'P0',a:null,d:'sem task no calendário',k:'Piloto com consentimento e tempo de resposta medido',ex:['Recrutamento com consentimento','Tempo até resposta segura']},
+{c:'—',t:'Guardião familiar até 3 com consentimento',L1:'Produto (criar)',L2:'sem pasta (criar)',L3:'pasta a criar',s:'MVP',p:'P0',a:null,d:'sem task',k:'Consentimento de até 3 familiares registrado',ex:['Consentimento explícito','Limite de três pessoas']},
+{c:'—',t:'Onboarding pela família',L1:'Produto (criar)',L2:'sem pasta (criar)',L3:'pasta a criar',s:'MVP',p:'P1',a:null,d:'sem task',k:'Fluxo de primeiro uso validado',ex:['Primeiro uso guiado por familiar']},
+{c:'—',t:'Painel simples para cuidadores e instituições',L1:'Produto (criar)',L2:'sem pasta (criar)',L3:'pasta a criar',s:'Step 2',p:'P1',a:null,d:'sem task',k:'Visão de cuidador validada com piloto',ex:['Alertas para cuidador','Relatório para instituição']},
+{c:'—',t:'Voz e deepfake',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'sem pasta (criar)',L3:'pasta a criar',s:'Step 3',p:'P2',a:null,d:'sem task',k:'Cenários de voz aprovados com fonte oficial',ex:['Golpe com voz clonada','Verificação por canal oficial']},
+{c:'—',t:'Alertas de golpes em circulação',L1:'02_PESQUISA',L2:'02.2_Fontes-e-canais-oficiais',L3:'02.2.3_Canais-de-denuncia (parcial)',s:'Step 3',p:'P2',a:null,d:'sem task',k:'Alerta publicado com fonte oficial',ex:['Alerta de golpe novo']},
+{c:'—',t:'Parcerias: operadora, banco, saúde, seguradora',L1:'Produto (criar)',L2:'sem pasta (criar)',L3:'pasta a criar',s:'Step 3',p:'P2',a:null,d:'sem task',k:'Termo de parceria aprovado pelo CEO',ex:['Proposta de parceria','Termo de consentimento compartilhado']},
+{c:'—',t:'Teste de carga, fila, monitoramento e falha',L1:'Operação (criar)',L2:'sem pasta (criar)',L3:'pasta a criar',s:'Step 3',p:'P1',a:null,d:'sem task',k:'Teste de carga sem perda de evidência',ex:['Teste de carga com fila','Falha de integração simulada']},
+{c:'—',t:'Proteção contra prompt injection e validação de fontes',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.3_Privacidade-seguranca-e-confiabilidade',s:'Step 4',p:'P0',a:null,d:'após Step 3',k:'Testes de injeção sem alterar instrução central',ex:['Injeção em conteúdo externo','Lista de fontes validadas']},
+{c:'—',t:'Decisão: agente ou regra determinística',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.1 (nome não identificado)',L3:'03.1.5_Raciocinio-decisao-e-execucao',s:'Step 4',p:'P1',a:null,d:'depende de 03-014',k:'Falha medida em caso real que a regra não resolve',ex:['Registro de falha por caso','Regra simples quando basta']},
+{c:'—',t:'Orquestrador: intenção, roteamento, contexto e fluxo',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.5_Orquestracao-e-agentes (a criar)',L3:'03.5.1_Orquestrador (a criar)',s:'Step 4',p:'P1',a:null,d:'depende da decisão acima',k:'Três cenários roteados corretamente',ex:['Roteamento de intenção','Controle de fluxo e exceções']},
+{c:'—',t:'Biblioteca de Skills com versionamento',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.5_Orquestracao-e-agentes (a criar)',L3:'03.5.2_Biblioteca-de-skills (a criar)',s:'Step 4',p:'P1',a:null,d:'depende do orquestrador',k:'Skill versionada e ativada com teste',ex:['Skill versão 1.0','Convenção de versão']},
+{c:'—',t:'Agentes que o baseline justificar',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.5_Orquestracao-e-agentes (a criar)',L3:'03.5.3_Agentes-especializados (a criar)',s:'Step 4',p:'P2',a:null,d:'depende do orquestrador',k:'Agente justificado por falha medida',ex:['Fraud Intelligence','Incident Response']},
+{c:'—',t:'Testes de fluxo multiagente e falha de integração',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.5_Testes-e-avaliacao-da-inteligencia',s:'Step 4',p:'P1',a:null,d:'depende dos agentes',k:'Falha de integração tratada',ex:['Fluxo complexo ponta a ponta','API fora do ar']},
+{c:'—',t:'Mecanismo de atualização sem alterar instruções centrais',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.3_Privacidade-seguranca-e-confiabilidade',s:'Step 5',p:'P0',a:null,d:'após Step 4',k:'Atualização revisada por humano antes de publicar',ex:['Revisão humana','Separação entre fonte e instrução']},
+{c:'—',t:'Atualização de ameaças com fontes oficiais',L1:'02_PESQUISA',L2:'02.2_Fontes-e-canais-oficiais',L3:'02.2.1_Fonte-por-cenario',s:'Step 5',p:'P1',a:null,d:'depende do mecanismo',k:'Ameaça com fonte oficial e data verificada',ex:['Nova modalidade de golpe','Data de acesso']},
+{c:'—',t:'Pesquisa automatizada de ameaças, com aprovação humana',L1:'02_PESQUISA',L2:'02.2_Fontes-e-canais-oficiais',L3:'pasta a criar',s:'Step 5',p:'P2',a:null,d:'depende da fonte por cenário',k:'Fila de aprovação humana ativa',ex:['Busca em fontes oficiais','Fila de aprovação']},
+{c:'—',t:'Base de conhecimento (RAG) com versionamento',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.2_Conhecimento-e-RAG',s:'Step 5',p:'P1',a:null,d:'após Step 4',k:'Versão da base publicada com registro',ex:['Versão 1 da base de golpes','Registro de alterações']},
+{c:'—',t:'Monitoramento de qualidade e deriva',L1:'03_CEREBRO_E_BASE_DE_INTELIGENCIA',L2:'03.4 (nome não identificado)',L3:'03.4.7_Evolucao-continua-e-metricas',s:'Step 5',p:'P2',a:null,d:'depende de 03-015',k:'Queda de precisão detectada e tratada',ex:['Alerta de queda de precisão','Revisão de amostras']}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[ch]);
+const dayIdx=d=>Math.round((new Date(d+'T00:00:00')-START)/86400000);
+const dayLabel=i=>{const d=new Date(START.getTime()+i*86400000);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');};
+const isWe=i=>{const w=new Date(START.getTime()+i*86400000).getDay();return w===0||w===6;};
+const stepC=id=>(STEPS.find(s=>s.id===id)||{c:'#8b92a0'}).c;
+const fmt=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
+const addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);};
+const datas=x=>x.a?(x.a===x.b?fmt(x.a):fmt(x.a)+' → '+fmt(x.b)):'aguarda critério';
+const idOf=x=>x.c+'|'+x.t;
+const findById=id=>T.find(x=>idOf(x)===id);
+const S={tab:'gantt',step:'',prio:'',sel:null,open:new Set(STRUCT.map(s=>s.n)),simTarget:'',simDelay:0,critStep:''};
+const TABS=[['gantt','Gantt'],['lista','Lista'],['criterios','Critérios'],['simulacao','Simulação']];
+const ICON={gantt:'<path d="M3 6h10M7 12h14M3 18h7"/>',lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',criterios:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',simulacao:'<path d="M3 12c2.5-5 5.5-5 9 0s6.5 5 9 0"/>'};
+document.getElementById('tabs').innerHTML=TABS.map(([k,v])=>'<button class="tab" data-tab="'+k+'"><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg>'+v+'</button>').join('');
+document.getElementById('stepChips').innerHTML=['Todos',...STEP_IDS].map(s=>'<button class="chip" style="--sc:'+(s==='Todos'?'var(--ga)':stepC(s))+'" data-step="'+(s==='Todos'?'':s)+'">'+s+'</button>').join('');
+document.getElementById('fPrio').innerHTML='<option value="">Prioridade</option>'+PRIO.map(p=>'<option>'+p+'</option>').join('');
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();};
+document.getElementById('stepChips').onclick=e=>{const b=e.target.closest('[data-step]');if(!b)return; const v=b.dataset.step; if(!v) S.steps.clear(); else S.steps.has(v)?S.steps.delete(v):S.steps.add(v); render();};
+document.getElementById('fPrio').onchange=e=>{S.prio=e.target.value;render();};
+let dragging=false;
+const split=document.getElementById('split');
+split.addEventListener('pointerdown',e=>{dragging=true;split.setPointerCapture(e.pointerId);});
+split.addEventListener('pointermove',e=>{
+if(!dragging)return;
+const w=Math.min(Math.max(window.innerWidth-e.clientX,260),window.innerWidth*0.6);
+setSide(w);
+});
+split.addEventListener('pointerup',()=>{dragging=false;});
+function filtered(){
+return T.filter(x=>(!S.steps.size||S.steps.has(x.s))&&(!S.prio||x.p===S.prio));
+}
+function renderGantt(rows){
+const g=document.getElementById('gPane');
+const gl='<div class="gl" style="--n:'+DAYS+'">'+Array.from({length:DAYS},(_,i)=>'<span class="'+(isWe(i)?'we':'')+'"></span>').join('')+'</div>';
+let h='<div class="gwrap"><div class="ghead"><div class="nm">Pasta › task</div><div class="days" style="--n:'+DAYS+'">';
+for(let i=0;i<DAYS;i++) h+='<div class="'+(isWe(i)?'we':'')+'">'+dayLabel(i)+'</div>';
+h+='</div></div>';
+STRUCT.forEach(sn=>{
+const items=rows.filter(x=>x.L1===sn.n); if(!items.length && !(sn.subs&&sn.subs.length)) return;
+const k1=sn.n, o1=S.open.has(k1);
+h+='<div class="frow l1" data-key="'+esc(k1)+'"><div class="nm"><span class="caret'+(o1?' open':'')+'">▸</span>'+gIcon(sn.n)+esc(sn.n)+' <span class="muted">'+items.length+'</span></div><div class="track">'+gl+'</div></div>';
+if(!o1) return;
+const byL2={}; (sn.subs||[]).forEach(n=>byL2[n]=[]); items.forEach(x=>(byL2[x.L2]=byL2[x.L2]||[]).push(x));
+Object.keys(byL2).forEach(l2=>{
+const k2=k1+'|'+l2, o2=S.open.has(k2);
+h+='<div class="frow l2" data-key="'+esc(k2)+'"><div class="nm"><span class="caret'+(o2?' open':'')+'">▸</span><svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h5l2 2h9v9H4z"/></svg>'+esc(l2)+' <span class="muted">'+byL2[l2].length+'</span></div><div class="track">'+gl+'</div></div>';
+if(!o2) return;
+byL2[l2].forEach(x=>{
+const id=idOf(x), sel=S.sel===id?' sel':'';
+let track;
+if(x.a){
+const s=dayIdx(x.a),e=dayIdx(x.b);
+track='<div class="bar'+(x.p==='P0'?' p0':'')+'" data-id="'+esc(id)+'" style="left:'+(s/DAYS*100).toFixed(3)+'%;width:'+(((e-s+1)/DAYS)*100).toFixed(3)+'%;--c:'+stepC(x.s)+'"></div>';
+} else {
+track='<div class="wait" data-id="'+esc(id)+'">aguarda critério · '+esc(x.k)+'</div>';
+}
+h+='<div class="frow l3'+sel+'" data-id="'+esc(id)+'"><div class="nm"><span class="sdot" style="--sc:'+stepC(x.s)+';background:'+stepC(x.s)+'"></span>'+(x.c!=='—'?'<span class="code">'+esc(x.c)+'</span>':'')+esc(x.t)+'</div><div class="track">'+gl+track+'</div></div>';
+});
+});
+});
+if(!rows.length) h+='<div class="muted" style="padding:16px">Nenhuma task com esses filtros.</div>';
+h+='</div>';
+g.innerHTML=h;
+g.querySelectorAll('.frow.l1,.frow.l2').forEach(el=>el.onclick=()=>{
+const k=el.dataset.key; S.open.has(k)?S.open.delete(k):S.open.add(k); render();
+});
+g.querySelectorAll('[data-id]').forEach(el=>el.onclick=e=>{
+e.stopPropagation(); S.sel=el.dataset.id; render();
+});
+}
+function renderDetail(rows){
+const d=document.getElementById('dPane');
+const x=S.sel?findById(S.sel):null;
+if(x){
+d.innerHTML='<div class="muted">'+esc(x.s)+' · '+esc(x.p)+' · '+esc(datas(x))+'</div>'+
+'<div class="big">'+(x.c!=='—'?'<span class="code">'+esc(x.c)+'</span> ':'')+esc(x.t)+'</div>'+
+'<div class="h">Caminho da pasta</div><div class="path">'+esc(x.L1)+' › '+esc(x.L2)+' › '+esc(x.L3)+'</div>'+
+'<div class="h">Critério de conclusão</div><div class="crit'+(x.a?'':' w')+'">'+esc(x.k)+'</div>'+
+'<div class="h">Dependências</div><div>'+esc(x.d)+'</div>'+
+'<div class="h">Exemplos de conteúdo</div><ul class="clean">'+x.ex.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'+
+(x.job?'<div class="h">Estrutura de trabalho</div><div class="muted">01_apoio · 02_em-andamento · 03_concluido</div>':'');
+return;
+}
+const multi=STEPS.filter(s=>S.steps.has(s.id)); if(multi.length>1){ renderMulti(d,rows,multi); return; }
+const info=multi[0];
+if(info){
+const tasks=rows.filter(r=>r.s===info.id);
+d.innerHTML='<div class="muted">Step</div><div class="big" style="color:'+info.c+';--sc:'+info.c+'">'+esc(info.t)+'</div>'+
+'<div class="h">Entrada</div><div class="crit">'+esc(info.ent)+'</div>'+
+'<div class="h">Critério de saída</div><div class="crit">'+esc(info.sai)+'</div>'+
+'<div class="h">Caminho das pastas</div><div class="path">'+esc(info.path)+'</div>'+
+'<div class="h">Tasks ('+tasks.length+')</div><ul class="clean">'+tasks.map(t=>'<li><span class="code">'+esc(t.c)+'</span> '+esc(t.t)+' <span class="muted">· '+esc(t.L2)+'</span></li>').join('')+'</ul>';
+return;
+}
+d.innerHTML='<div class="muted">Clique numa barra ou numa task para ver o caminho, o critério e as dependências. Escolha um step nos filtros para ver seu critério de saída.</div>';
+}
+function renderLista(rows){
+let h='<div class="page">';
+STEP_IDS.forEach(s=>{
+if(S.steps.size&&!S.steps.has(s)) return;
+const items=rows.filter(x=>x.s===s); if(!items.length) return;
+h+='<div class="stepblock"><h2><span class="pill" style="background:'+stepC(s)+'">'+esc(s)+'</span><span class="muted">'+items.length+' tasks</span></h2>';
+h+='<table><tr><th>Task</th><th>Prio.</th><th>Datas</th><th>Caminho</th></tr>';
+items.forEach(x=>{
+h+='<tr class="clk" data-id="'+esc(idOf(x))+'"><td>'+(x.c!=='—'?'<span class="code">'+esc(x.c)+'</span> ':'')+esc(x.t)+'</td><td class="'+(x.p==='P0'?'p0t':'')+'">'+esc(x.p)+'</td><td>'+esc(datas(x))+'</td><td class="muted">'+esc(x.L1)+' › '+esc(x.L2)+'</td></tr>';
+});
+h+='</table></div>';
+});
+h+='</div>';
+return h;
+}
+function renderCriterios(rows){
+let h='<div class="page"><h2 style="font-size:14px;margin:0 0 8px">Critérios por step</h2><table><tr><th>Step</th><th>Entrada</th><th>Saída</th></tr>';
+STEPS.forEach(s=>{h+='<tr><td><span class="pill" style="background:'+s.c+'">'+esc(s.id)+'</span></td><td>'+esc(s.ent)+'</td><td>'+esc(s.sai)+'</td></tr>';});
+h+='</table><h2 style="font-size:14px;margin:18px 0 8px">Critério por task</h2>';
+h+='<div class="sim-ctl"><span class="muted">Step:</span>'+['Todos',...STEP_IDS].map(s=>'<button class="chip'+((s==='Todos'?'':s)===S.critStep?' on':'')+'" data-cs="'+(s==='Todos'?'':s)+'">'+s+'</button>').join('')+'</div>';
+h+='<table><tr><th>Task</th><th>Step</th><th>Critério</th><th>Status</th></tr>';
+rows.filter(x=>!S.critStep||x.s===S.critStep).forEach(x=>{
+h+='<tr class="clk" data-id="'+esc(idOf(x))+'"><td>'+(x.c!=='—'?'<span class="code">'+esc(x.c)+'</span> ':'')+esc(x.t)+'</td><td><span class="pill" style="background:'+stepC(x.s)+'">'+esc(x.s)+'</span></td><td>'+esc(x.k)+'</td><td class="'+(x.a?'ok':'warn')+'">'+(x.a?'com data':'aguarda critério')+'</td></tr>';
+});
+h+='</table></div>';
+return h;
+}
+function parseDeps(str){
+const codes=new Set();
+const re=/(\d\d-\d\d\d)\s+a\s+(\d\d-\d\d\d)/g; let m;
+while((m=re.exec(str))){
+const p=m[1].slice(0,3); const a=+m[1].slice(3), b=+m[2].slice(3);
+for(let i=a;i<=b;i++) codes.add(p+String(i).padStart(3,'0'));
+}
+(str.match(/\d\d-\d\d\d/g)||[]).forEach(c=>codes.add(c));
+return [...codes];
+}
+function simulate(targetCode,delay){
+const shift={}; if(targetCode) shift[targetCode]=delay;
+for(let it=0;it<T.length;it++){
+let changed=false;
+T.forEach(x=>{
+if(!x.a||x.c===targetCode) return;
+const deps=parseDeps(x.d);
+const ds=Math.max(0,...deps.map(c=>shift[c]||0));
+if(ds>(shift[x.c]||0)){shift[x.c]=ds;changed=true;}
+});
+if(!changed)break;
+}
+return shift;
+}
+function renderSimulacao(){
+const dated=T.filter(x=>x.a);
+const target=S.simTarget||(dated.find(x=>x.c==='02-005')||dated[0]).c;
+const shift=simulate(target,+S.simDelay);
+const affected=dated.filter(x=>shift[x.c]>0);
+const limit=dayIdx('2027-01-15');
+const late=affected.filter(x=>dayIdx(addDays(x.b,shift[x.c]))>limit);
+let h='<div class="page"><div class="sim-ctl">'+
+'<span class="muted">Task que atrasa</span><select id="simT">'+dated.map(x=>'<option value="'+x.c+'"'+(x.c===target?' selected':'')+'>'+x.c+' '+esc(x.t)+'</option>').join('')+'</select>'+
+'<span class="muted">Atraso (dias)</span><input type="range" id="simD" min="0" max="20" value="'+S.simDelay+'" style="width:160px"><span id="simDv">'+S.simDelay+'</span>'+
+'<button class="chip" id="simR">Zerar</button></div>';
+h+='<div class="muted" style="margin-bottom:10px">'+(S.simDelay==0?'Mova o controle para ver o efeito do atraso nas tasks dependentes.':affected.length+' tasks afetadas · '+(late.length?'<span class="bad">'+late.length+' passam de 15/01/2027</span>':'<span class="ok">todas dentro da janela até 15/01/2027</span>'))+'</div>';
+h+='<table><tr><th>Task</th><th>Step</th><th>Início atual</th><th>Início simulado</th><th>Fim simulado</th><th>Deslocamento</th></tr>';
+dated.forEach(x=>{
+const s=shift[x.c]||0; if(!s && x.c!==target) return;
+const ni=addDays(x.a,s), nf=addDays(x.b,s);
+const bad=dayIdx(nf)>limit;
+h+='<tr><td><span class="code">'+esc(x.c)+'</span> '+esc(x.t)+'</td><td><span class="pill" style="background:'+stepC(x.s)+'">'+esc(x.s)+'</span></td><td>'+fmt(x.a)+'</td><td>'+fmt(ni)+'</td><td class="'+(bad?'bad':'')+'">'+fmt(nf)+'</td><td>+'+s+' d</td></tr>';
+});
+h+='</table><div class="muted" style="margin-top:10px">Regra: uma task só se desloca se alguma dependência se deslocar. Tasks sem data não entram na simulação até receberem data. Hipótese: as datas do calendário são fixas; o atraso só se propaga pelas dependências listadas.</div></div>';
+return h;
+}
+function setChrome(){
+document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.tab));
+document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('on',b.dataset.step?S.steps.has(b.dataset.step):S.steps.size===0));
+const main=document.getElementById('main');
+main.className='main'+(S.tab==='gantt'?'':' single');
+const gp=document.getElementById('gPane'), dp=document.getElementById('dPane');
+gp.style.display='block';
+}
+function render(){
+const rows=filtered();
+document.getElementById('cnt').textContent=rows.length+' de '+T.length+' tasks';
+setChrome();
+const gp=document.getElementById('gPane');
+const dp=document.getElementById('dPane');
+if(S.tab==='gantt'){
+renderGantt(rows); renderDetail(rows);
+} else if(S.tab==='lista'){
+gp.innerHTML=renderLista(rows); dp.innerHTML='';
+gp.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{S.sel=el.dataset.id;S.tab='gantt';render();});
+} else if(S.tab==='criterios'){
+gp.innerHTML=renderCriterios(rows); dp.innerHTML='';
+gp.querySelectorAll('[data-cs]').forEach(el=>el.onclick=()=>{S.critStep=el.dataset.cs;render();});
+gp.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{S.sel=el.dataset.id;S.tab='gantt';render();});
+} else if(S.tab==='simulacao'){
+gp.innerHTML=renderSimulacao(); dp.innerHTML='';
+const sel=document.getElementById('simT'), rng=document.getElementById('simD');
+sel.onchange=()=>{S.simTarget=sel.value;render();};
+rng.oninput=()=>{S.simDelay=+rng.value;document.getElementById('simDv').textContent=rng.value;};
+rng.onchange=()=>{S.simDelay=+rng.value;render();};
+document.getElementById('simR').onclick=()=>{S.simDelay=0;render();};
+}
+if(S.tab!=='gantt') document.getElementById('main').classList.add('single');
+}
+(function(){
+const KEY='evo-prefs';
+const DEF={k:1,th:'dark',a:['#37d99a','#4da3ff','#ff6b9d']};
+let P=JSON.parse(JSON.stringify(DEF));
+try{Object.assign(P,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+const root=document.documentElement, $c=id=>document.getElementById(id);
+function apply(){
+root.style.setProperty('--k',P.k);
+root.dataset.theme=P.th;
+root.style.setProperty('--ga',P.a[0]);root.style.setProperty('--gb',P.a[1]);root.style.setProperty('--gc',P.a[2]);
+$c('fVal').textContent=Math.round(P.k*100)+'%';
+$c('thSel').value=P.th;$c('cA').value=P.a[0];$c('cB').value=P.a[1];$c('cC').value=P.a[2];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P));}catch(e){}}
+$c('fMinus').onclick=()=>{P.k=Math.max(0.85,+(P.k-0.05).toFixed(2));apply();save();};
+$c('fPlus').onclick=()=>{P.k=Math.min(1.4,+(P.k+0.05).toFixed(2));apply();save();};
+$c('thSel').onchange=e=>{P.th=e.target.value;apply();save();};
+[['cA',0],['cB',1],['cC',2]].forEach(([id,i])=>$c(id).oninput=e=>{P.a[i]=e.target.value;apply();save();});
+$c('thReset').onclick=()=>{P=JSON.parse(JSON.stringify(DEF));apply();save();};
+apply();
+})();
+let _lastTab=null;
+const _render=render;
+render=function(){ _render(); if(_lastTab!==S.tab){ _lastTab=S.tab; reveal(); } const b=document.getElementById('expAll'); if(b) b.textContent=allOpen()?'Recolher tudo':'Expandir tudo'; };
+function reveal(){
+if(!('IntersectionObserver' in window)) return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:0.01});
+document.querySelectorAll('#gPane .frow,#gPane .stepblock,#gPane table,#gPane .sim-ctl').forEach(el=>{ el.classList.add('rv'); io.observe(el); });
+}
+function allOpen(){ return T.every(x=>S.open.has(x.L1+'|'+x.L2)); }
+function setSide(px){
+px=Math.round(Math.min(Math.max(px,240),Math.min(window.innerWidth*0.7,720)));
+document.getElementById('main').style.setProperty('--side',px+'px');
+const r=document.getElementById('sideW'); if(r) r.value=px;
+}
+document.getElementById('sideW').oninput=e=>setSide(+e.target.value);
+document.getElementById('expAll').onclick=()=>{
+const open=!allOpen(); S.open.clear();
+if(open){ STRUCT.forEach(s=>S.open.add(s.n)); T.forEach(x=>S.open.add(x.L1+'|'+x.L2)); }
+render();
+};
+setSide(340);
+function gIcon(n){
+const P={
+'01_Processos':'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+'02_Pesquisa':'<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
+'03_CEREBRO_E_BASE_DE_INTELIGENCIA':'<circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M8 7h8M7.5 8.5l3.5 7M16.5 8.5l-3.5 7"/>',
+'04_UI_UX':'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M9 10v9"/>',
+'05_TESTES_E_VALIDACAO':'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/>',
+'06_Decisões':'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+'Produto (criar)':'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+'Operação (criar)':'<path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-4"/>'
+};
+return '<svg class="ico-s" viewBox="0 0 24 24" aria-hidden="true">'+(P[n]||'<path d="M3 6h6l2 2h10v11H3z"/>')+'</svg>';
+}
+
+S.steps=new Set();
+function renderMulti(d,rows,multi){
+ const tot=rows.filter(r=>multi.some(s=>s.id===r.s));
+ const p0=tot.filter(r=>r.p==='P0').length;
+ let h='<div class="muted">Somando '+multi.length+' steps</div><div class="big">'+tot.length+' tasks · '+p0+' P0</div>';
+ multi.forEach(s=>{
+  const ts=rows.filter(r=>r.s===s.id);
+  h+='<div class="h" style="color:'+s.c+'">'+esc(s.id)+' · '+ts.length+' tasks</div><div class="crit" style="--sc:'+s.c+'">'+esc(s.sai)+'</div>';
+ });
+ d.innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>

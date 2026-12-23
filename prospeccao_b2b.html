@@ -1,14 +1,12 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
+<!DOCTYPE html><html lang="pt-BR" class="js"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hermes V6.0 · Ecossistema de Aquisição Multicanal com IA Generativa</title>
+<title>Prospecção B2B com IA · Do lead qualificado à reunião marcada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0d0d12;--fg:#f0f0f4;--fg-dim:#aeaebb;--fg-faint:#74747f;--blue:#9cc9ff;--lilac:#c9b8ff;--mint:#8fe3cf;--gold:#e9c97f;--rose:#f0a1a1;--sky:#7fd3e8;--hair:rgba(255,255,255,.085);--surf:rgba(255,255,255,.03);--grad:linear-gradient(120deg,var(--blue),var(--lilac) 55%,var(--mint));--ease:cubic-bezier(.25,.46,.45,.94);--fast:250ms;--base:350ms}
+:root{color-scheme:dark;--bg:#0d0d12;--fg:#f0f0f4;--fg-dim:#aeaebb;--fg-faint:#74747f;--blue:#9cc9ff;--lilac:#c9b8ff;--mint:#8fe3cf;--gold:#e9c97f;--rose:#f0a1a1;--sky:#7fd3e8;--hair:rgba(255,255,255,.085);--surf:rgba(255,255,255,.03);--grad:linear-gradient(120deg,var(--blue),var(--lilac) 55%,var(--mint));--ease:cubic-bezier(.25,.46,.45,.94);--fast:250ms}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15.5px/1.7 Manrope,system-ui,sans-serif;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:0 64px;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
@@ -18,11 +16,13 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.015em;margin:0;f
 .gt{background:linear-gradient(100deg,var(--g1,#9cc9ff),var(--g2,#c9b8ff) 60%,var(--g3,#8fe3cf));-webkit-background-clip:text;background-clip:text;color:transparent}
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
-.top-in{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top-in{max-width:1080px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{font:600 14px Sora,sans-serif;letter-spacing:.01em}.brand i{font-style:normal;color:var(--fg-faint)}
-.top-cta{display:inline-flex;align-items:center;gap:8px;font:600 13px Manrope,sans-serif;color:#03110a;background:linear-gradient(100deg,#8fe3cf,#7fd3e8);padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 0 0 0 rgba(143,227,207,.5);transition:transform var(--fast) var(--ease),box-shadow var(--fast) var(--ease)}
-.top-cta:hover{transform:translateY(-1px);box-shadow:0 6px 20px -8px rgba(143,227,207,.7)}
-.top-cta svg{width:15px;height:15px}
+.lang-sw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--surf);border:1px solid var(--hair);flex-shrink:0}
+.lang-pill{font:500 11px "JetBrains Mono",monospace;letter-spacing:.06em;padding:6px 11px;border-radius:999px;background:transparent;border:0;color:var(--fg-faint);cursor:pointer;transition:color var(--fast) var(--ease),background var(--fast) var(--ease)}
+.lang-pill:hover{color:var(--fg-dim)}
+.lang-pill[aria-selected="true"]{background:linear-gradient(100deg,#8fe3cf,#7fd3e8);color:#03110a;box-shadow:0 2px 10px -4px rgba(143,227,207,.5)}
+.top-cta{display:inline-flex;align-items:center;gap:8px;font:600 13px Manrope,sans-serif;color:#03110a;background:linear-gradient(100deg,#8fe3cf,#7fd3e8);padding:10px 16px;border-radius:999px;text-decoration:none;flex-shrink:0}
 .hero{position:relative;overflow:hidden;padding-block:56px 40px}
 .halo{position:absolute;border-radius:50%;pointer-events:none}
 .halo.h1{width:520px;height:520px;top:-240px;right:-160px;background:radial-gradient(closest-side,rgba(156,201,255,.12),transparent)}
@@ -44,7 +44,7 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.015em;margin:0;f
 .sec-h{display:flex;flex-direction:column;gap:10px;margin-bottom:26px}
 .sec-h h2{font-size:1.5rem;font-weight:600;line-height:1.25}
 .lede-s{color:var(--fg-dim);max-width:64ch;font-size:15px;line-height:1.7}
-.sec-rule{height:1px;margin-top:6px;background:linear-gradient(90deg,var(--g1),var(--g2),transparent)}
+.sec-rule{height:1px;margin-top:6px;background:linear-gradient(90deg,var(--g1,#9cc9ff),var(--g2,#c9b8ff),transparent)}
 .eyebrow{font:500 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-faint);margin-bottom:4px}
 .surf{background:var(--surf);border:1px solid var(--hair);border-radius:16px;min-width:0;position:relative;transition:border-color var(--fast) var(--ease)}
 .surf:hover{border-color:rgba(255,255,255,.14)}
@@ -52,7 +52,6 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.015em;margin:0;f
 .card{padding:24px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.stack{display:flex;flex-direction:column;gap:14px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .steps li{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;padding:22px 24px;border-radius:16px;border:1px solid var(--hair);background:var(--surf);transition:border-color var(--fast) var(--ease)}
 .steps li:hover{border-color:color-mix(in srgb,var(--c) 40%,transparent)}
@@ -72,38 +71,28 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.015em;margin:0;f
 .cta-band p{color:var(--fg-dim);max-width:600px;margin:0 auto 28px;font-size:15.5px;line-height:1.7}
 .cta-band .cta-main{margin-top:0}
 .cta-band .cta-sub{color:var(--fg-faint);font-size:12.5px;margin-top:16px}
-.cta-band .cta-sub code{font-family:"JetBrains Mono",monospace;color:var(--mint);background:rgba(143,227,207,.08);padding:2px 8px;border-radius:6px}
-.faq details{border-top:1px solid var(--hair);padding:0}
-.faq details:first-child{border-top:0}
-.faq summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500;font-size:15px;color:var(--fg);transition:color var(--fast) var(--ease)}
-.faq summary:hover{color:var(--blue)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:8px;height:8px;border-right:1px solid var(--blue);border-bottom:1px solid var(--blue);transform:rotate(45deg);transition:transform var(--fast) var(--ease);flex:0 0 auto}
-.faq details[open] summary::after{transform:rotate(225deg)}
-.faq .dd-body{padding:0 0 18px;color:var(--fg-dim);font-size:14.5px;line-height:1.7}
 .foot{margin-top:80px;padding-top:28px;border-top:1px solid var(--hair);color:var(--fg-faint);font-size:13px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
 .foot a{color:var(--fg-dim);text-decoration:none;transition:color var(--fast) var(--ease)}
 .foot a:hover{color:var(--mint)}
 .foot .contact{display:flex;gap:20px;flex-wrap:wrap}
-.js .rv:not(.in){opacity:0;transform:translateY(8px)}
-.rv{transition:opacity var(--base) var(--ease),transform var(--base) var(--ease)}
-.rv.in{opacity:1;transform:none}
-.link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:24px}
-.link-item{display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--hair);color:var(--fg);text-decoration:none;font-size:14px;transition:all .2s}
-.link-item:hover{background:rgba(255,255,255,.08);border-color:var(--mint);color:var(--mint)}
-.link-item svg{width:16px;height:16px;flex:0 0 auto;opacity:.7}
-@media (max-width:700px){.card{padding:20px}.steps li{padding:18px 18px;gap:14px}.top-in{padding:12px 16px}.top-cta span{display:none}.top-cta{padding:10px 12px}.cta-band{padding:32px 20px}.foot{flex-direction:column;align-items:flex-start}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv:not(.in){opacity:1;transform:none}}
+@media(max-width:700px){.card{padding:20px}.steps li{padding:18px 18px;gap:14px}.top-in{padding:12px 16px;gap:10px}.top-cta span{display:none}.top-cta{padding:10px 12px}.brand i{display:none}.cta-band{padding:32px 20px}.foot{flex-direction:column;align-items:flex-start}.lang-pill{padding:6px 8px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <header class="top">
 <div class="top-in">
-<span class="brand">Hermes V6.0 <i>· Ecossistema de Aquisição Multicanal</i></span>
-<a class="top-cta" href="https://wa.me/5521999719474?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Hermes%20V6.0." target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-<span>Falar com especialista</span>
+<span class="brand" data-i18n="brand">Prospecção B2B com IA <i>· Do lead à reunião</i></span>
+<div class="lang-sw" role="tablist" aria-label="Idioma / Language / Idioma / Langue">
+<button class="lang-pill" data-lang="pt-BR" role="tab" aria-selected="true">PT</button>
+<button class="lang-pill" data-lang="en" role="tab" aria-selected="false">EN</button>
+<button class="lang-pill" data-lang="es" role="tab" aria-selected="false">ES</button>
+<button class="lang-pill" data-lang="fr" role="tab" aria-selected="false">FR</button>
+</div>
+<a class="top-cta" href="https://wa.me/5521999719474?text=Ol%C3%A1!%20Quero%20mapear%20minha%20prospec%C3%A7%C3%A3o%20B2B%20com%20IA." target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+<span data-i18n="navCta">Falar com especialista</span>
 </a>
 </div>
 </header>
@@ -113,194 +102,316 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;letter-spacing:-.015em;margin:0;f
 <div class="halo h1" aria-hidden="true"></div>
 <div class="halo h2" aria-hidden="true"></div>
 <div class="hero-in">
-<p class="kicker gt rv" style="--g1:#9cc9ff;--g2:#c9b8ff;--g3:#8fe3cf">IA Generativa · Automação · Orquestração</p>
-<h1 id="titulo" class="rv">Hermes V6.0: o ecossistema que orquestra <span class="grad-text">prospecção omnichannel</span> com IA local e cadência segura.</h1>
-<p class="lede rv">Prospecção manual não escala, e disparos em massa derrubam contas. O Hermes V6.0 resolve as duas pontas: um ecossistema completo que busca contatos, valida a saúde do ambiente, gera copies contextuais com IA e dispara de forma orquestrada via WhatsApp e E-mail, com proteção anti-ban e monitoramento em tempo real.</p>
-<p class="lede rv" style="margin-top:16px">Construído em Python, roda 100% localmente com Ollama (privacidade total) e integra neonize, SQLite e SMTP. É um projeto de engenharia de automação aplicada, pensado para operar de ponta a ponta sem intervenção manual.</p>
-<a class="cta-main rv" href="https://wa.me/5521999719474?text=Ol%C3%A1!%20Quero%20conhecer%20o%20Hermes%20V6.0." target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-Quero discutir automação com IA
+<p class="kicker gt" style="--g1:#9cc9ff;--g2:#c9b8ff;--g3:#8fe3cf" data-i18n="kicker">Aquisição B2B · Agentes de IA · Automação</p>
+<h1 id="titulo" data-i18n="heroTitle">Prospecção B2B com IA: <span class="grad-text">do lead qualificado à reunião marcada</span> com menos volume e mais conversa.</h1>
+<p class="lede" data-i18n="heroLede1">Operação de aquisição com agentes especializados, automação multicanal (WhatsApp e e-mail) e CRM integrado. Sem lista fria, sem fluxo manual, sem métrica no escuro.</p>
+<p class="lede" style="margin-top:16px" data-i18n="heroLede2">Arquitetura de agentes para qualificação e enriquecimento, orquestração de cadências e um painel único de KPIs: taxa de conexão, custo por reunião e latência de resposta.</p>
+<a class="cta-main" href="https://wa.me/5521999719474?text=Ol%C3%A1!%20Quero%20mapear%20minha%20prospec%C3%A7%C3%A3o%20B2B%20com%20IA." target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+<span data-i18n="heroCta">Mapear minha operação</span>
 </a>
-<span class="cta-sub rv">Disponível para projetos e posições em IA generativa e automação · <strong>21 99971-9474</strong></span>
+<span class="cta-sub" data-i18n="heroCtaSub">30 minutos para diagnosticar o funil e devolver uma <strong>recomendação inicial de arquitetura</strong>, sem custo.</span>
 <div class="stats">
-<div class="stat rv" style="--c:#9cc9ff;--c2:#c9b8ff"><b class="mono">2 canais</b><span>WhatsApp (neonize) e E-mail (SMTP)</span></div>
-<div class="stat rv" style="--c:#8fe3cf;--c2:#7fd3e8"><b class="mono">70/30</b><span>divisão inteligente de abordagem</span></div>
-<div class="stat rv" style="--c:#e9c97f;--c2:#f0a1a1"><b class="mono">100% local</b><span>IA rodando no Mac (Ollama)</span></div>
-<div class="stat rv" style="--c:#c9b8ff;--c2:#9cc9ff"><b class="mono">8 módulos</b><span>orquestrados do checklist ao disparo</span></div>
+<div class="stat" style="--c:#8fe3cf;--c2:#7fd3e8"><b>+ conexão</b><span data-i18n="stat1Label">menos volume, mais conversa</span></div>
+<div class="stat" style="--c:#9cc9ff;--c2:#c9b8ff"><b>2 canais</b><span data-i18n="stat2Label">WhatsApp e e-mail integrados</span></div>
+<div class="stat" style="--c:#e9c97f;--c2:#f0a1a1"><b>IA local</b><span data-i18n="stat3Label">Ollama para classificação e pós-edição</span></div>
+<div class="stat" style="--c:#c9b8ff;--c2:#9cc9ff"><b>ponta a ponta</b><span data-i18n="stat4Label">lead → qualificação → cadência → CRM</span></div>
 </div>
 </div>
 </section>
 
-<section class="sec" style="--g1:#f0a1a1;--g2:#e9c97f;--g3:#8fe3cf">
+<section class="sec" aria-labelledby="problema">
 <div class="sec-h">
-<p class="eyebrow gt rv">Visão geral</p>
-<h2 class="gt rv">O que é o Hermes V6.0</h2>
-<p class="lede-s rv">Um ecossistema de aquisição multicanal que combina busca híbrida, geração de copy contextual e disparo protegido. Cada etapa é validada por um checklist de voo antes de qualquer lote ser liberado.</p>
-<div class="sec-rule"></div>
+<p class="eyebrow" data-i18n="problemEyebrow">Diagnóstico</p>
+<h2 id="problema" data-i18n="problemTitle">O que trava a prospecção B2B</h2>
+<p class="lede-s" data-i18n="problemLede">Lista fria, fluxo manual e falta de critério. Leads não são qualificados antes da abordagem, o time gasta tempo com contatos errados e a taxa de conversão para reunião fica abaixo do potencial.</p>
+<div class="sec-rule" style="--g1:#9cc9ff;--g2:#c9b8ff"></div>
 </div>
 <div class="grid2">
-<div class="surf tint card rv" style="--c:#9cc9ff">
-<p class="eyebrow" style="color:var(--c)">Problema</p>
-<h3 style="margin-bottom:12px">Abordagem manual e disparos cegos</h3>
-<p style="color:var(--fg-dim);font-size:14.5px;line-height:1.7">Prospecção manual perde timing e não escala. Disparos em massa, sem validação de ambiente e sem copy contextual, resultam em bloqueios de conta e baixa conversão.</p>
-</div>
-<div class="surf tint card rv" style="--c:#8fe3cf">
-<p class="eyebrow" style="color:var(--c)">Solução</p>
-<h3 style="margin-bottom:12px">Orquestração com IA e proteção</h3>
-<p style="color:var(--fg-dim);font-size:14.5px;line-height:1.7">O Hermes valida o ambiente (banco, IA, sessão, horário), gera copies únicas com base no segmento, divide os disparos entre WhatsApp e E-mail e aplica pausas anti-ban. Tudo com monitoramento em painel TUI.</p>
-</div>
+<div class="surf tint card" style="--c:#f0a1a1"><h3 data-i18n="prob1Title">Lista sem critério</h3><p data-i18n="prob1Body">Volume alto de contatos sem qualificação prévia gera custo e desgaste do time.</p><span class="tag" data-i18n="prob1Tag" style="--c:#f0a1a1">Custo</span></div>
+<div class="surf tint card" style="--c:#e9c97f"><h3 data-i18n="prob2Title">Fluxo manual</h3><p data-i18n="prob2Body">Cadências em planilhas e follow-ups esquecidos. Sem controle de estado, o lead esfria.</p><span class="tag" data-i18n="prob2Tag" style="--c:#e9c97f">Operação</span></div>
+<div class="surf tint card" style="--c:#9cc9ff"><h3 data-i18n="prob3Title">Canais desconectados</h3><p data-i18n="prob3Body">WhatsApp, e-mail e CRM não conversam entre si. O histórico do lead fica espalhado.</p><span class="tag" data-i18n="prob3Tag" style="--c:#9cc9ff">Integração</span></div>
+<div class="surf tint card" style="--c:#c9b8ff"><h3 data-i18n="prob4Title">Sem métrica de conversão</h3><p data-i18n="prob4Body">Sem taxa de conexão, custo por reunião e latência de resposta, o próximo ajuste é no escuro.</p><span class="tag" data-i18n="prob4Tag" style="--c:#c9b8ff">Decisão</span></div>
 </div>
 </section>
 
-<section class="sec" style="--g1:#8fe3cf;--g2:#7fd3e8;--g3:#9cc9ff">
+<section class="sec" aria-labelledby="solucao">
 <div class="sec-h">
-<p class="eyebrow gt rv">Arquitetura V6.0</p>
-<h2 class="gt rv">Os 8 módulos do ecossistema</h2>
-<p class="lede-s rv">Cada módulo tem uma responsabilidade clara e se integra aos demais por meio de arquivos de configuração e estado compartilhado.</p>
-<div class="sec-rule"></div>
+<p class="eyebrow" data-i18n="solEyebrow">Solução</p>
+<h2 id="solucao" data-i18n="solTitle">Três frentes integradas</h2>
+<p class="lede-s" data-i18n="solLede">Arquitetura de agentes, automação multicanal e CRM com métricas. Cada frente entrega um artefato verificável.</p>
+<div class="sec-rule" style="--g1:#8fe3cf;--g2:#7fd3e8"></div>
 </div>
 <ol class="steps">
-<li class="rv" style="--c:#9cc9ff"><span class="num">01</span><div class="txt"><strong>Checklist de Voo (Pré-Disparo)</strong>Auditoria de 5 etapas antes de liberar qualquer lote: banco (colunas críticas), Ollama (IA online e modelo carregado), sessão do WhatsApp, horário permitido (09h–22h) e qualidade das copies. Se algo falhar, o lote é bloqueado automaticamente.</div></li>
-<li class="rv" style="--c:#c9b8ff"><span class="num">02</span><div class="txt"><strong>Gestor de Campanhas</strong>Define a estratégia: segmento (B2B ou Vagas), localidades e serviço ofertado. Suporta múltiplos alvos (ex: SP, RJ, Remoto) e altera o foco do sistema com um comando.</div></li>
-<li class="rv" style="--c:#8fe3cf"><span class="num">03</span><div class="txt"><strong>Loop de Busca Híbrido 70/30</strong>Varre sites em busca de WhatsApp e E-mail, aplicando a regra matemática de 70% WhatsApp e 30% E-mail para proteger as contas. A IA valida se o contato é real e extrai os dados.</div></li>
-<li class="rv" style="--c:#e9c97f"><span class="num">04</span><div class="txt"><strong>Agente-08 (Copywriter Contextual)</strong>Lê o tipo de campanha, deduz uma dor provável para a empresa e escreve um pitch exclusivo com o Case EPQ. O Motor Blindado só envia se a mensagem tiver sido gerada por este agente.</div></li>
-<li class="rv" style="--c:#7fd3e8"><span class="num">05</span><div class="txt"><strong>Motor Blindado (WhatsApp)</strong>Verifica se o número tem WhatsApp em 1 segundo. Se o envio for bem-sucedido, aplica pausa de 10 minutos (proteção anti-ban) e roda em background.</div></li>
-<li class="rv" style="--c:#c9b8ff"><span class="num">06</span><div class="txt"><strong>Motor de E-mail (SMTP)</strong>Lê a fila, gera anexo (CV) e envia e-mail em HTML profissional via Gmail (SMTP SSL 465), com pausas de 5 a 10 minutos entre disparos.</div></li>
-<li class="rv" style="--c:#8fe3cf"><span class="num">07</span><div class="txt"><strong>Lote Rápido (Disparo Imediato)</strong>Comando único que executa o checklist, recicla contatos se a fila estiver vazia, aciona a IA para gerar copies e dispara o primeiro lead na hora, respeitando a quantidade autorizada.</div></li>
-<li class="rv" style="--c:#e9c97f"><span class="num">08</span><div class="txt"><strong>Painel TUI Avançado</strong>Exibe os próximos 10 leads do WhatsApp com empresa, segmento, tipo, horário e countdown exato para o próximo disparo. Monitoramento em tempo real no terminal.</div></li>
+<li style="--c:#9cc9ff"><span class="num">01</span><div class="txt"><strong data-i18n="step1Title">Arquitetura de agentes</strong><span data-i18n="step1Body">Agentes especializados em qualificação, enriquecimento e agendamento. Regras inegociáveis, validação de fontes e humano no circuito para exceções.</span></div></li>
+<li style="--c:#8fe3cf"><span class="num">02</span><div class="txt"><strong data-i18n="step2Title">Automação multicanal</strong><span data-i18n="step2Body">Cadências em WhatsApp Cloud API e e-mail com controle de estado, janelas de envio e monitoramento. Python, n8n e webhooks conectando os canais.</span></div></li>
+<li style="--c:#c9b8ff"><span class="num">03</span><div class="txt"><strong data-i18n="step3Title">CRM e medição</strong><span data-i18n="step3Body">Integração com CRM, registro automático de cada interação e painel de KPIs: taxa de conexão, custo por reunião, latência de resposta e taxa de erro.</span></div></li>
 </ol>
 </section>
 
-<section class="sec" style="--g1:#c9b8ff;--g2:#9cc9ff;--g3:#8fe3cf">
+<section class="sec" aria-labelledby="stack">
 <div class="sec-h">
-<p class="eyebrow gt rv">Fluxo Omnichannel</p>
-<h2 class="gt rv">Do checklist ao disparo, sem intervenção manual</h2>
-<p class="lede-s rv">O fluxo é desenhado para garantir que nenhuma mensagem seja enviada sem contexto e que o ambiente esteja sempre saudável.</p>
-<div class="sec-rule"></div>
+<p class="eyebrow" data-i18n="stackEyebrow">Stack</p>
+<h2 id="stack" data-i18n="stackTitle">O que uso no dia a dia</h2>
+<p class="lede-s" data-i18n="stackLede">Critério: controle de estado, observabilidade e custo previsível. IA local onde faz sentido, cloud onde acelera.</p>
+<div class="sec-rule" style="--g1:#c9b8ff;--g2:#9cc9ff"></div>
 </div>
 <div class="grid3">
-<div class="surf tint front rv" style="--c:#9cc9ff"><h3>1. Validação</h3><p>Checklist de Voo audita banco, IA, sessão, horário e qualidade das copies.</p><span class="tag">segurança</span></div>
-<div class="surf tint front rv" style="--c:#c9b8ff"><h3>2. Estratégia</h3><p>Gestor de Campanhas define segmento, localidade e serviço ofertado.</p><span class="tag">direção</span></div>
-<div class="surf tint front rv" style="--c:#8fe3cf"><h3>3. Busca</h3><p>Loop híbrido varre sites e aplica a regra 70/30 entre WhatsApp e E-mail.</p><span class="tag">aquisição</span></div>
-<div class="surf tint front rv" style="--c:#e9c97f"><h3>4. Copy</h3><p>Agente-08 gera pitch contextual com base na dor provável da empresa.</p><span class="tag">personalização</span></div>
-<div class="surf tint front rv" style="--c:#7fd3e8"><h3>5. Disparo</h3><p>Motor Blindado (WhatsApp) e Motor de E-mail (SMTP) executam com pausas anti-ban.</p><span class="tag">execução</span></div>
-<div class="surf tint front rv" style="--c:#c9b8ff"><h3>6. Monitoramento</h3><p>Painel TUI exibe fila, status e countdown em tempo real.</p><span class="tag">observabilidade</span></div>
+<div class="surf tint front" style="--c:#9cc9ff"><h3 data-i18n="stack1Title">Automação e orquestração</h3><p data-i18n="stack1Body">Python, n8n, webhooks, filas e SQLite para controle de estado.</p><span class="tag" data-i18n="stack1Tag" style="--c:#9cc9ff">Core</span></div>
+<div class="surf tint front" style="--c:#8fe3cf"><h3 data-i18n="stack2Title">Canais</h3><p data-i18n="stack2Body">WhatsApp Cloud API, e-mail transacional, LinkedIn (manual assistido).</p><span class="tag" data-i18n="stack2Tag" style="--c:#8fe3cf">Canais</span></div>
+<div class="surf tint front" style="--c:#7fd3e8"><h3 data-i18n="stack3Title">IA e enriquecimento</h3><p data-i18n="stack3Body">Ollama (LLM local), APIs de enriquecimento, classificação e pós-edição.</p><span class="tag" data-i18n="stack3Tag" style="--c:#7fd3e8">IA</span></div>
+<div class="surf tint front" style="--c:#e9c97f"><h3 data-i18n="stack4Title">CRM e dashboards</h3><p data-i18n="stack4Body">Integração com CRM (HubSpot, Pipedrive, Bitrix) e dashboards de KPIs.</p><span class="tag" data-i18n="stack4Tag" style="--c:#e9c97f">Dados</span></div>
+<div class="surf tint front" style="--c:#f0a1a1"><h3 data-i18n="stack5Title">Observabilidade</h3><p data-i18n="stack5Body">Logs estruturados, métricas de latência, taxa de erro e alertas por exceção.</p><span class="tag" data-i18n="stack5Tag" style="--c:#f0a1a1">Monitoramento</span></div>
 </div>
 </section>
 
-<section class="sec" style="--g1:#e9c97f;--g2:#8fe3cf;--g3:#7fd3e8">
+<section class="sec" aria-labelledby="metodo">
 <div class="sec-h">
-<p class="eyebrow gt rv">Diferenciais técnicos</p>
-<h2 class="gt rv">O que torna o Hermes diferente</h2>
-<div class="sec-rule"></div>
+<p class="eyebrow" data-i18n="metodoEyebrow">Metodologia</p>
+<h2 id="metodo" data-i18n="metodoTitle">Ciclo de 2 semanas por entrega</h2>
+<p class="lede-s" data-i18n="metodoLede">Cada ciclo tem um entregável verificável. Ao final, playbook, painel de KPIs e dados para o próximo ciclo.</p>
+<div class="sec-rule" style="--g1:#e9c97f;--g2:#8fe3cf"></div>
 </div>
-<div class="grid2">
-<div class="surf tint card rv" style="--c:#9cc9ff">
-<h3>IA 100% local com Ollama</h3>
-<p style="color:var(--fg-dim);margin-top:8px">O modelo de linguagem roda no próprio Mac, sem enviar dados para a nuvem. Privacidade total e custo marginal zero por inferência.</p>
-</div>
-<div class="surf tint card rv" style="--c:#8fe3cf">
-<h3>Proteção anti-ban em duas camadas</h3>
-<p style="color:var(--fg-dim);margin-top:8px">Pausa de 10 minutos entre disparos no WhatsApp e 5 a 10 minutos no E-mail. O loop 70/30 distribui a carga entre canais para reduzir o risco de bloqueio.</p>
-</div>
-<div class="surf tint card rv" style="--c:#c9b8ff">
-<h3>Checklist obrigatório antes de cada lote</h3>
-<p style="color:var(--fg-dim);margin-top:8px">Nenhum disparo acontece sem validação de banco, IA, sessão, horário e qualidade das copies. Isso elimina mensagens genéricas e falhas operacionais.</p>
-</div>
-<div class="surf tint card rv" style="--c:#e9c97f">
-<h3>Orquestração com painel em tempo real</h3>
-<p style="color:var(--fg-dim);margin-top:8px">O Painel TUI mostra a fila, o status e o countdown para o próximo envio, permitindo acompanhar toda a operação sem abrir várias ferramentas.</p>
-</div>
-</div>
+<ol class="steps">
+<li style="--c:#9cc9ff"><span class="num">Sem 1</span><div class="txt"><strong data-i18n="met1Title">Diagnóstico e arquitetura</strong><span data-i18n="met1Body">Mapear funil atual, canais, CRM e restrições. Definir agentes, cadências e KPIs.</span></div></li>
+<li style="--c:#8fe3cf"><span class="num">Sem 2</span><div class="txt"><strong data-i18n="met2Title">PoC e go-live</strong><span data-i18n="met2Body">Implementar o fluxo mínimo com um canal e um agente. Medir latência, taxa de conexão e custo por reunião.</span></div></li>
+<li style="--c:#c9b8ff"><span class="num">Sem 3</span><div class="txt"><strong data-i18n="met3Title">Escala e handover</strong><span data-i18n="met3Body">Expandir canais, documentar playbook e treinar o time para operar com autonomia.</span></div></li>
+</ol>
 </section>
 
-<section class="sec" style="--g1:#9cc9ff;--g2:#c9b8ff;--g3:#8fe3cf">
+<section class="sec" aria-labelledby="case">
 <div class="sec-h">
-<p class="eyebrow gt rv">Stack e comandos</p>
-<h2 class="gt rv">Tecnologias e operação</h2>
-<div class="sec-rule"></div>
+<p class="eyebrow" data-i18n="caseEyebrow">Case</p>
+<h2 id="case" data-i18n="caseTitle">Hermes V6.0: aquisição B2B com IA</h2>
+<p class="lede-s" data-i18n="caseLede">Operação com 8 módulos, WhatsApp e e-mail, IA local com Ollama e painel de monitoramento. Do diagnóstico ao MVP em seis dias.</p>
+<div class="sec-rule" style="--g1:#8fe3cf;--g2:#c9b8ff"></div>
 </div>
-<div class="grid3">
-<div class="surf tint front rv" style="--c:#9cc9ff"><h3>Python + Ollama</h3><p>Orquestração, IA generativa local (llama3) e scripts de automação.</p><span class="tag">core</span></div>
-<div class="surf tint front rv" style="--c:#c9b8ff"><h3>SQLite</h3><p>Persistência de leads, estado de campanha e filas de disparo.</p><span class="tag">dados</span></div>
-<div class="surf tint front rv" style="--c:#8fe3cf"><h3>neonize</h3><p>Integração com WhatsApp para envio e verificação de números.</p><span class="tag">canal</span></div>
-<div class="surf tint front rv" style="--c:#e9c97f"><h3>SMTP Gmail</h3><p>Envio de e-mails HTML com anexo e pausas configuráveis.</p><span class="tag">canal</span></div>
-<div class="surf tint front rv" style="--c:#7fd3e8"><h3>Painel TUI</h3><p>Monitoramento em terminal com countdown e status da fila.</p><span class="tag">ops</span></div>
-<div class="surf tint front rv" style="--c:#c9b8ff"><h3>launchd</h3><p>Automação periódica: busca, geração de copies e preparação de fila a cada 3 horas.</p><span class="tag">agendamento</span></div>
-</div>
-</section>
-
-<section class="sec faq" style="--g1:#8fe3cf;--g2:#7fd3e8;--g3:#9cc9ff">
-<div class="sec-h">
-<p class="eyebrow gt rv">Perguntas frequentes</p>
-<h2 class="gt rv">O que costumam perguntar sobre o Hermes</h2>
-<div class="sec-rule"></div>
-</div>
-<div class="stack">
-<div class="surf card rv" style="--c:#9cc9ff"><details><summary>O Hermes substitui um SDR humano?</summary><div class="dd-body">Não. Ele automatiza a prospecção e a triagem, mas o fechamento e a negociação continuam com o time humano. O Hermes libera o SDR para focar em conversas qualificadas, em vez de tarefas repetitivas de disparo.</div></details></div>
-<div class="surf card rv" style="--c:#8fe3cf"><details><summary>Como a IA local funciona na prática?</summary><div class="dd-body">O Ollama roda o modelo llama3 no próprio Mac. O Agente-08 consome esse modelo para gerar as copies contextuais. Nenhum dado de lead ou texto é enviado para serviços de nuvem.</div></details></div>
-<div class="surf card rv" style="--c:#c9b8ff"><details><summary>É possível usar apenas um canal?</summary><div class="dd-body">Sim. O Hermes foi desenhado para operar com WhatsApp, E-mail ou ambos. O modo híbrido 70/30 é o padrão recomendado para reduzir risco de bloqueio, mas a configuração pode ser ajustada conforme a estratégia.</div></details></div>
-<div class="surf card rv" style="--c:#e9c97f"><details><summary>Qual o volume máximo suportado?</summary><div class="dd-body">O volume é limitado pelas pausas anti-ban: 10 minutos entre disparos no WhatsApp e 5 a 10 minutos no E-mail. O sistema foi projetado para operar dentro desses limites, priorizando a saúde das contas em vez de volume bruto.</div></details></div>
+<div class="surf tint card" style="--c:#8fe3cf;padding:28px">
+<ul class="check">
+<li data-i18n="case1"><strong>Arquitetura modular:</strong> 8 módulos independentes com controle de estado e observabilidade.</li>
+<li data-i18n="case2"><strong>Multicanal:</strong> WhatsApp Cloud API e e-mail integrados ao mesmo fluxo de cadência.</li>
+<li data-i18n="case3"><strong>IA local:</strong> Ollama para classificação de respostas e pós-edição, com validação humana.</li>
+<li data-i18n="case4"><strong>Painel único:</strong> taxa de conexão, custo por reunião, latência e erros em tempo real.</li>
+<li data-i18n="case5"><strong>Entrega rápida:</strong> do diagnóstico ao MVP em seis dias, com handover documentado.</li>
+</ul>
 </div>
 </section>
 
-<div class="cta-band rv">
-<h2 class="grad-text">Vamos construir algo juntos?</h2>
-<p>Estou disponível para projetos, consultoria e posições em IA generativa, automação e orquestração de agentes. Se você tem um desafio de escala, precisa estruturar um time ou quer aplicar IA de forma prática no seu negócio, vamos conversar.</p>
-<a class="cta-main" href="https://wa.me/5521999719474?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20automa%C3%A7%C3%A3o%20e%20IA%20generativa." target="_blank" rel="noopener">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-Chamar no WhatsApp
+<section class="cta-band">
+<h2 data-i18n="ctaTitle">Vamos mapear sua prospecção?</h2>
+<p data-i18n="ctaBody">Em 30 minutos eu diagnostico o funil atual e devolvo uma recomendação inicial de arquitetura de agentes e cadências, sem custo.</p>
+<a class="cta-main" href="https://wa.me/5521999719474?text=Ol%C3%A1!%20Quero%20mapear%20minha%20prospec%C3%A7%C3%A3o%20B2B%20com%20IA." target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+<span data-i18n="ctaBtn">Chamar no WhatsApp</span>
 </a>
-<p style="margin-top:24px;font-size:14px;color:var(--fg-dim)">Ou se preferir, fale direto:</p>
-<p style="margin-top:4px;font-size:14px;color:var(--mint);font-family:'JetBrains Mono',monospace">flavioguedesmkt@gmail.com</p>
-<p style="font-size:14px;color:var(--mint);font-family:'JetBrains Mono',monospace">21 99971-9474</p>
-
-<div class="link-grid">
-<a href="https://www.linkedin.com/in/fl%C3%A1vio-guedes/" target="_blank" rel="noopener" class="link-item">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-LinkedIn
-</a>
-<a href="https://flavio-guedes.github.io/portfolio/parceria.html" target="_blank" class="link-item">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-Estratégia e Growth IA Agência
-</a>
-<a href="https://flavio-guedes.github.io/portfolio/cases/epq.html" target="_blank" class="link-item">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-Case Principal (EPQ)
-</a>
-<a href="https://flavio-guedes.github.io/portfolio/agentes.html" target="_blank" class="link-item">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-Agentes (EPQ Central)
-</a>
-<a href="https://flavio-guedes.github.io/portfolio/estudo-ia-concursos.html" target="_blank" class="link-item">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-Estudo IA Concursos
-</a>
-</div>
-</div>
+<span class="cta-sub" data-i18n="ctaSub">Ou se preferir: <strong>flavioguedesmkt@gmail.com</strong> · (21) 99971-9474</span>
+</section>
 
 <footer class="foot">
-<span>© Hermes V6.0 · IA Generativa e Automação</span>
+<span data-i18n="footBrand">Prospecção B2B com IA · Flávio Guedes</span>
 <div class="contact">
-<a href="https://wa.me/5521999719474" target="_blank" rel="noopener">WhatsApp · 21 99971-9474</a>
-<a href="mailto:flavioguedesmkt@gmail.com">flavioguedesmkt@gmail.com</a>
+<a href="https://www.linkedin.com/in/fl%C3%A1vio-guedes/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://flavio-guedes.github.io/portfolio/parceria.html">Parceria IA</a>
+<a href="https://flavio-guedes.github.io/portfolio/treinamentos.html">Treinamentos</a>
 </div>
 </footer>
-</main>
 
+</main>
 <script>
 (function(){
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = document.querySelectorAll('.rv');
-  function reveal(el){ el.classList.add('in'); }
-  if (reduce || !('IntersectionObserver' in window)) { items.forEach(reveal); }
-  else {
-    var io = new IntersectionObserver(function(entries, obs){
-      entries.forEach(function(en){ if (en.isIntersecting) { reveal(en.target); obs.unobserve(en.target); } });
-    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
-    items.forEach(function(el){ io.observe(el); });
+  var T = {
+    'pt-BR': {
+      brand:'Prospecção B2B com IA <i>· Do lead à reunião</i>',
+      navCta:'Falar com especialista', kicker:'Aquisição B2B · Agentes de IA · Automação',
+      heroTitle:'Prospecção B2B com IA: <span class="grad-text">do lead qualificado à reunião marcada</span> com menos volume e mais conversa.',
+      heroLede1:'Operação de aquisição com agentes especializados, automação multicanal (WhatsApp e e-mail) e CRM integrado. Sem lista fria, sem fluxo manual, sem métrica no escuro.',
+      heroLede2:'Arquitetura de agentes para qualificação e enriquecimento, orquestração de cadências e um painel único de KPIs: taxa de conexão, custo por reunião e latência de resposta.',
+      heroCta:'Mapear minha operação',
+      heroCtaSub:'30 minutos para diagnosticar o funil e devolver uma <strong>recomendação inicial de arquitetura</strong>, sem custo.',
+      stat1Label:'menos volume, mais conversa', stat2Label:'WhatsApp e e-mail integrados', stat3Label:'Ollama para classificação e pós-edição', stat4Label:'lead → qualificação → cadência → CRM',
+      problemEyebrow:'Diagnóstico', problemTitle:'O que trava a prospecção B2B',
+      problemLede:'Lista fria, fluxo manual e falta de critério. Leads não são qualificados antes da abordagem, o time gasta tempo com contatos errados e a taxa de conversão para reunião fica abaixo do potencial.',
+      prob1Title:'Lista sem critério', prob1Body:'Volume alto de contatos sem qualificação prévia gera custo e desgaste do time.', prob1Tag:'Custo',
+      prob2Title:'Fluxo manual', prob2Body:'Cadências em planilhas e follow-ups esquecidos. Sem controle de estado, o lead esfria.', prob2Tag:'Operação',
+      prob3Title:'Canais desconectados', prob3Body:'WhatsApp, e-mail e CRM não conversam entre si. O histórico do lead fica espalhado.', prob3Tag:'Integração',
+      prob4Title:'Sem métrica de conversão', prob4Body:'Sem taxa de conexão, custo por reunião e latência de resposta, o próximo ajuste é no escuro.', prob4Tag:'Decisão',
+      solEyebrow:'Solução', solTitle:'Três frentes integradas',
+      solLede:'Arquitetura de agentes, automação multicanal e CRM com métricas. Cada frente entrega um artefato verificável.',
+      step1Title:'Arquitetura de agentes', step1Body:'Agentes especializados em qualificação, enriquecimento e agendamento. Regras inegociáveis, validação de fontes e humano no circuito para exceções.',
+      step2Title:'Automação multicanal', step2Body:'Cadências em WhatsApp Cloud API e e-mail com controle de estado, janelas de envio e monitoramento. Python, n8n e webhooks conectando os canais.',
+      step3Title:'CRM e medição', step3Body:'Integração com CRM, registro automático de cada interação e painel de KPIs: taxa de conexão, custo por reunião, latência de resposta e taxa de erro.',
+      stackEyebrow:'Stack', stackTitle:'O que uso no dia a dia',
+      stackLede:'Critério: controle de estado, observabilidade e custo previsível. IA local onde faz sentido, cloud onde acelera.',
+      stack1Title:'Automação e orquestração', stack1Body:'Python, n8n, webhooks, filas e SQLite para controle de estado.', stack1Tag:'Core',
+      stack2Title:'Canais', stack2Body:'WhatsApp Cloud API, e-mail transacional, LinkedIn (manual assistido).', stack2Tag:'Canais',
+      stack3Title:'IA e enriquecimento', stack3Body:'Ollama (LLM local), APIs de enriquecimento, classificação e pós-edição.', stack3Tag:'IA',
+      stack4Title:'CRM e dashboards', stack4Body:'Integração com CRM (HubSpot, Pipedrive, Bitrix) e dashboards de KPIs.', stack4Tag:'Dados',
+      stack5Title:'Observabilidade', stack5Body:'Logs estruturados, métricas de latência, taxa de erro e alertas por exceção.', stack5Tag:'Monitoramento',
+      metodoEyebrow:'Metodologia', metodoTitle:'Ciclo de 2 semanas por entrega',
+      metodoLede:'Cada ciclo tem um entregável verificável. Ao final, playbook, painel de KPIs e dados para o próximo ciclo.',
+      met1Title:'Diagnóstico e arquitetura', met1Body:'Mapear funil atual, canais, CRM e restrições. Definir agentes, cadências e KPIs.',
+      met2Title:'PoC e go-live', met2Body:'Implementar o fluxo mínimo com um canal e um agente. Medir latência, taxa de conexão e custo por reunião.',
+      met3Title:'Escala e handover', met3Body:'Expandir canais, documentar playbook e treinar o time para operar com autonomia.',
+      caseEyebrow:'Case', caseTitle:'Hermes V6.0: aquisição B2B com IA',
+      caseLede:'Operação com 8 módulos, WhatsApp e e-mail, IA local com Ollama e painel de monitoramento. Do diagnóstico ao MVP em seis dias.',
+      case1:'<strong>Arquitetura modular:</strong> 8 módulos independentes com controle de estado e observabilidade.',
+      case2:'<strong>Multicanal:</strong> WhatsApp Cloud API e e-mail integrados ao mesmo fluxo de cadência.',
+      case3:'<strong>IA local:</strong> Ollama para classificação de respostas e pós-edição, com validação humana.',
+      case4:'<strong>Painel único:</strong> taxa de conexão, custo por reunião, latência e erros em tempo real.',
+      case5:'<strong>Entrega rápida:</strong> do diagnóstico ao MVP em seis dias, com handover documentado.',
+      ctaTitle:'Vamos mapear sua prospecção?', ctaBody:'Em 30 minutos eu diagnostico o funil atual e devolvo uma recomendação inicial de arquitetura de agentes e cadências, sem custo.',
+      ctaBtn:'Chamar no WhatsApp', ctaSub:'Ou se preferir: <strong>flavioguedesmkt@gmail.com</strong> · (21) 99971-9474',
+      footBrand:'Prospecção B2B com IA · Flávio Guedes'
+    },
+    'en': {
+      brand:'B2B Prospecting with AI <i>· From lead to meeting</i>',
+      navCta:'Talk to a specialist', kicker:'B2B Acquisition · AI Agents · Automation',
+      heroTitle:'B2B prospecting with AI: <span class="grad-text">from qualified lead to booked meeting</span> with less volume and more conversation.',
+      heroLede1:'Acquisition operation with specialized agents, multichannel automation (WhatsApp and email) and integrated CRM. No cold lists, no manual workflow, no blind metrics.',
+      heroLede2:'Agent architecture for qualification and enrichment, cadence orchestration and a single KPI panel: connection rate, cost per meeting and response latency.',
+      heroCta:'Map my operation',
+      heroCtaSub:'30 minutes to diagnose the funnel and return an <strong>initial architecture recommendation</strong>, no cost.',
+      stat1Label:'less volume, more conversation', stat2Label:'WhatsApp and email integrated', stat3Label:'Ollama for classification and post-editing', stat4Label:'lead → qualification → cadence → CRM',
+      problemEyebrow:'Diagnosis', problemTitle:'What holds B2B prospecting back',
+      problemLede:'Cold lists, manual workflow and lack of criteria. Leads are not qualified before outreach, the team wastes time on wrong contacts and conversion to meeting stays below potential.',
+      prob1Title:'List without criteria', prob1Body:'High volume of contacts without prior qualification generates cost and team burnout.', prob1Tag:'Cost',
+      prob2Title:'Manual workflow', prob2Body:'Cadences in spreadsheets and forgotten follow-ups. Without state control, the lead cools down.', prob2Tag:'Operation',
+      prob3Title:'Disconnected channels', prob3Body:'WhatsApp, email and CRM do not talk to each other. Lead history is scattered.', prob3Tag:'Integration',
+      prob4Title:'No conversion metrics', prob4Body:'Without connection rate, cost per meeting and response latency, the next adjustment is blind.', prob4Tag:'Decision',
+      solEyebrow:'Solution', solTitle:'Three integrated fronts',
+      solLede:'Agent architecture, multichannel automation and CRM with metrics. Each front delivers a verifiable artifact.',
+      step1Title:'Agent architecture', step1Body:'Agents specialized in qualification, enrichment and scheduling. Non-negotiable rules, source validation and human in the loop for exceptions.',
+      step2Title:'Multichannel automation', step2Body:'Cadences in WhatsApp Cloud API and email with state control, send windows and monitoring. Python, n8n and webhooks connecting the channels.',
+      step3Title:'CRM and measurement', step3Body:'CRM integration, automatic record of every interaction and a KPI panel: connection rate, cost per meeting, response latency and error rate.',
+      stackEyebrow:'Stack', stackTitle:'What I use daily',
+      stackLede:'Criteria: state control, observability and predictable cost. Local AI where it makes sense, cloud where it accelerates.',
+      stack1Title:'Automation and orchestration', stack1Body:'Python, n8n, webhooks, queues and SQLite for state control.', stack1Tag:'Core',
+      stack2Title:'Channels', stack2Body:'WhatsApp Cloud API, transactional email, LinkedIn (assisted manual).', stack2Tag:'Channels',
+      stack3Title:'AI and enrichment', stack3Body:'Ollama (local LLM), enrichment APIs, classification and post-editing.', stack3Tag:'AI',
+      stack4Title:'CRM and dashboards', stack4Body:'CRM integration (HubSpot, Pipedrive, Bitrix) and KPI dashboards.', stack4Tag:'Data',
+      stack5Title:'Observability', stack5Body:'Structured logs, latency and error rate metrics, and exception alerts.', stack5Tag:'Monitoring',
+      metodoEyebrow:'Methodology', metodoTitle:'2-week cycle per delivery',
+      metodoLede:'Each cycle has a verifiable deliverable. At the end, playbook, KPI panel and data for the next cycle.',
+      met1Title:'Diagnosis and architecture', met1Body:'Map current funnel, channels, CRM and constraints. Define agents, cadences and KPIs.',
+      met2Title:'PoC and go-live', met2Body:'Implement the minimum flow with one channel and one agent. Measure latency, connection rate and cost per meeting.',
+      met3Title:'Scale and handover', met3Body:'Expand channels, document playbook and train the team to operate with autonomy.',
+      caseEyebrow:'Case', caseTitle:'Hermes V6.0: B2B acquisition with AI',
+      caseLede:'Operation with 8 modules, WhatsApp and email, local AI with Ollama and monitoring panel. From diagnosis to MVP in six days.',
+      case1:'<strong>Modular architecture:</strong> 8 independent modules with state control and observability.',
+      case2:'<strong>Multichannel:</strong> WhatsApp Cloud API and email integrated into the same cadence flow.',
+      case3:'<strong>Local AI:</strong> Ollama for response classification and post-editing, with human validation.',
+      case4:'<strong>Single panel:</strong> connection rate, cost per meeting, latency and errors in real time.',
+      case5:'<strong>Fast delivery:</strong> from diagnosis to MVP in six days, with documented handover.',
+      ctaTitle:'Let us map your prospecting?', ctaBody:'In 30 minutes I diagnose the current funnel and return an initial recommendation for agent and cadence architecture, no cost.',
+      ctaBtn:'Chat on WhatsApp', ctaSub:'Or if you prefer: <strong>flavioguedesmkt@gmail.com</strong> · +55 21 99971-9474',
+      footBrand:'B2B Prospecting with AI · Flávio Guedes'
+    },
+    'es': {
+      brand:'Prospección B2B con IA <i>· Del lead a la reunión</i>',
+      navCta:'Hablar con especialista', kicker:'Adquisición B2B · Agentes de IA · Automatización',
+      heroTitle:'Prospección B2B con IA: <span class="grad-text">del lead calificado a la reunión agendada</span> con menos volumen y más conversación.',
+      heroLede1:'Operación de adquisición con agentes especializados, automatización multicanal (WhatsApp y email) y CRM integrado. Sin listas frías, sin flujo manual, sin métricas a ciegas.',
+      heroLede2:'Arquitectura de agentes para calificación y enriquecimiento, orquestación de cadencias y un panel único de KPIs: tasa de conexión, costo por reunión y latencia de respuesta.',
+      heroCta:'Mapear mi operación',
+      heroCtaSub:'30 minutos para diagnosticar el embudo y devolver una <strong>recomendación inicial de arquitectura</strong>, sin costo.',
+      stat1Label:'menos volumen, más conversación', stat2Label:'WhatsApp y email integrados', stat3Label:'Ollama para clasificación y posedición', stat4Label:'lead → calificación → cadencia → CRM',
+      problemEyebrow:'Diagnóstico', problemTitle:'Lo que frena la prospección B2B',
+      problemLede:'Listas frías, flujo manual y falta de criterio. Los leads no se califican antes del contacto, el equipo pierde tiempo con contactos equivocados y la conversión a reunión queda por debajo del potencial.',
+      prob1Title:'Lista sin criterio', prob1Body:'Alto volumen de contactos sin calificación previa genera costo y desgaste del equipo.', prob1Tag:'Costo',
+      prob2Title:'Flujo manual', prob2Body:'Cadencias en hojas de cálculo y seguimientos olvidados. Sin control de estado, el lead se enfría.', prob2Tag:'Operación',
+      prob3Title:'Canales desconectados', prob3Body:'WhatsApp, email y CRM no se comunican entre sí. El historial del lead queda disperso.', prob3Tag:'Integración',
+      prob4Title:'Sin métrica de conversión', prob4Body:'Sin tasa de conexión, costo por reunión y latencia de respuesta, el próximo ajuste es a ciegas.', prob4Tag:'Decisión',
+      solEyebrow:'Solución', solTitle:'Tres frentes integrados',
+      solLede:'Arquitectura de agentes, automatización multicanal y CRM con métricas. Cada frente entrega un artefacto verificable.',
+      step1Title:'Arquitectura de agentes', step1Body:'Agentes especializados en calificación, enriquecimiento y agendamiento. Reglas innegociables, validación de fuentes y humano en el circuito para excepciones.',
+      step2Title:'Automatización multicanal', step2Body:'Cadencias en WhatsApp Cloud API y email con control de estado, ventanas de envío y monitoreo. Python, n8n y webhooks conectando los canales.',
+      step3Title:'CRM y medición', step3Body:'Integración con CRM, registro automático de cada interacción y panel de KPIs: tasa de conexión, costo por reunión, latencia de respuesta y tasa de error.',
+      stackEyebrow:'Stack', stackTitle:'Lo que uso a diario',
+      stackLede:'Criterio: control de estado, observabilidad y costo previsible. IA local donde tiene sentido, cloud donde acelera.',
+      stack1Title:'Automatización y orquestación', stack1Body:'Python, n8n, webhooks, colas y SQLite para control de estado.', stack1Tag:'Core',
+      stack2Title:'Canales', stack2Body:'WhatsApp Cloud API, email transaccional, LinkedIn (manual asistido).', stack2Tag:'Canales',
+      stack3Title:'IA y enriquecimiento', stack3Body:'Ollama (LLM local), APIs de enriquecimiento, clasificación y posedición.', stack3Tag:'IA',
+      stack4Title:'CRM y dashboards', stack4Body:'Integración con CRM (HubSpot, Pipedrive, Bitrix) y dashboards de KPIs.', stack4Tag:'Datos',
+      stack5Title:'Observabilidad', stack5Body:'Logs estructurados, métricas de latencia y tasa de error, y alertas por excepción.', stack5Tag:'Monitoreo',
+      metodoEyebrow:'Metodología', metodoTitle:'Ciclo de 2 semanas por entrega',
+      metodoLede:'Cada ciclo tiene un entregable verificable. Al final, playbook, panel de KPIs y datos para el próximo ciclo.',
+      met1Title:'Diagnóstico y arquitectura', met1Body:'Mapear embudo actual, canales, CRM y restricciones. Definir agentes, cadencias y KPIs.',
+      met2Title:'PoC y go-live', met2Body:'Implementar el flujo mínimo con un canal y un agente. Medir latencia, tasa de conexión y costo por reunión.',
+      met3Title:'Escala y handover', met3Body:'Expandir canales, documentar playbook y capacitar al equipo para operar con autonomía.',
+      caseEyebrow:'Case', caseTitle:'Hermes V6.0: adquisición B2B con IA',
+      caseLede:'Operación con 8 módulos, WhatsApp y email, IA local con Ollama y panel de monitoreo. Del diagnóstico al MVP en seis días.',
+      case1:'<strong>Arquitectura modular:</strong> 8 módulos independientes con control de estado y observabilidad.',
+      case2:'<strong>Multicanal:</strong> WhatsApp Cloud API y email integrados en el mismo flujo de cadencia.',
+      case3:'<strong>IA local:</strong> Ollama para clasificación de respuestas y posedición, con validación humana.',
+      case4:'<strong>Panel único:</strong> tasa de conexión, costo por reunión, latencia y errores en tiempo real.',
+      case5:'<strong>Entrega rápida:</strong> del diagnóstico al MVP en seis días, con handover documentado.',
+      ctaTitle:'¿Mapeamos tu prospección?', ctaBody:'En 30 minutos diagnostico el embudo actual y devuelvo una recomendación inicial de arquitectura de agentes y cadencias, sin costo.',
+      ctaBtn:'Hablar por WhatsApp', ctaSub:'O si prefieres: <strong>flavioguedesmkt@gmail.com</strong> · +55 21 99971-9474',
+      footBrand:'Prospección B2B con IA · Flávio Guedes'
+    },
+    'fr': {
+      brand:'Prospection B2B avec IA <i>· Du lead au rendez-vous</i>',
+      navCta:'Parler à un expert', kicker:'Acquisition B2B · Agents IA · Automatisation',
+      heroTitle:'Prospection B2B avec IA : <span class="grad-text">du lead qualifié au rendez-vous pris</span> avec moins de volume et plus de conversation.',
+      heroLede1:'Opération d\'acquisition avec des agents spécialisés, automatisation multicanal (WhatsApp et e-mail) et CRM intégré. Sans listes froides, sans flux manuel, sans métriques à l\'aveugle.',
+      heroLede2:'Architecture d\'agents pour la qualification et l\'enrichissement, orchestration des cadences et un panneau unique de KPIs : taux de connexion, coût par rendez-vous et latence de réponse.',
+      heroCta:'Cartographier mon opération',
+      heroCtaSub:'30 minutes pour diagnostiquer l\'entonnoir et renvoyer une <strong>recommandation initiale d\'architecture</strong>, sans frais.',
+      stat1Label:'moins de volume, plus de conversation', stat2Label:'WhatsApp et e-mail intégrés', stat3Label:'Ollama pour classification et post-édition', stat4Label:'lead → qualification → cadence → CRM',
+      problemEyebrow:'Diagnostic', problemTitle:'Ce qui freine la prospection B2B',
+      problemLede:'Listes froides, flux manuel et manque de critères. Les leads ne sont pas qualifiés avant le contact, l\'équipe perd du temps avec les mauvais contacts et le taux de conversion en rendez-vous reste sous le potentiel.',
+      prob1Title:'Liste sans critère', prob1Body:'Un volume élevé de contacts sans qualification préalable génère des coûts et de l\'usure de l\'équipe.', prob1Tag:'Coût',
+      prob2Title:'Flux manuel', prob2Body:'Cadences dans des tableurs et relances oubliées. Sans contrôle d\'état, le lead refroidit.', prob2Tag:'Opération',
+      prob3Title:'Canaux déconnectés', prob3Body:'WhatsApp, e-mail et CRM ne communiquent pas entre eux. L\'historique du lead est dispersé.', prob3Tag:'Intégration',
+      prob4Title:'Aucune métrique de conversion', prob4Body:'Sans taux de connexion, coût par rendez-vous et latence de réponse, le prochain ajustement se fait à l\'aveugle.', prob4Tag:'Décision',
+      solEyebrow:'Solution', solTitle:'Trois fronts intégrés',
+      solLede:'Architecture d\'agents, automatisation multicanal et CRM avec métriques. Chaque front livre un artefact vérifiable.',
+      step1Title:'Architecture d\'agents', step1Body:'Agents spécialisés en qualification, enrichissement et prise de rendez-vous. Règles non négociables, validation des sources et humain dans la boucle pour les exceptions.',
+      step2Title:'Automatisation multicanal', step2Body:'Cadences dans WhatsApp Cloud API et e-mail avec contrôle d\'état, fenêtres d\'envoi et surveillance. Python, n8n et webhooks connectant les canaux.',
+      step3Title:'CRM et mesure', step3Body:'Intégration CRM, enregistrement automatique de chaque interaction et panneau de KPIs : taux de connexion, coût par rendez-vous, latence de réponse et taux d\'erreur.',
+      stackEyebrow:'Stack', stackTitle:'Ce que j\'utilise au quotidien',
+      stackLede:'Critères : contrôle d\'état, observabilité et coût prévisible. IA locale là où c\'est pertinent, cloud là où ça accélère.',
+      stack1Title:'Automatisation et orchestration', stack1Body:'Python, n8n, webhooks, files et SQLite pour le contrôle d\'état.', stack1Tag:'Core',
+      stack2Title:'Canaux', stack2Body:'WhatsApp Cloud API, e-mail transactionnel, LinkedIn (manuel assisté).', stack2Tag:'Canaux',
+      stack3Title:'IA et enrichissement', stack3Body:'Ollama (LLM local), APIs d\'enrichissement, classification et post-édition.', stack3Tag:'IA',
+      stack4Title:'CRM et dashboards', stack4Body:'Intégration CRM (HubSpot, Pipedrive, Bitrix) et dashboards de KPIs.', stack4Tag:'Données',
+      stack5Title:'Observabilité', stack5Body:'Logs structurés, métriques de latence et taux d\'erreur, et alertes par exception.', stack5Tag:'Surveillance',
+      metodoEyebrow:'Méthodologie', metodoTitle:'Cycle de 2 semaines par livraison',
+      metodoLede:'Chaque cycle a un livrable vérifiable. À la fin, playbook, panneau de KPIs et données pour le cycle suivant.',
+      met1Title:'Diagnostic et architecture', met1Body:'Cartographier l\'entonnoir actuel, les canaux, le CRM et les contraintes. Définir agents, cadences et KPIs.',
+      met2Title:'PoC et go-live', met2Body:'Implémenter le flux minimal avec un canal et un agent. Mesurer latence, taux de connexion et coût par rendez-vous.',
+      met3Title:'Scale et handover', met3Body:'Étendre les canaux, documenter le playbook et former l\'équipe pour opérer en autonomie.',
+      caseEyebrow:'Case', caseTitle:'Hermes V6.0 : acquisition B2B avec IA',
+      caseLede:'Opération avec 8 modules, WhatsApp et e-mail, IA locale avec Ollama et panneau de surveillance. Du diagnostic au MVP en six jours.',
+      case1:'<strong>Architecture modulaire :</strong> 8 modules indépendants avec contrôle d\'état et observabilité.',
+      case2:'<strong>Multicanal :</strong> WhatsApp Cloud API et e-mail intégrés au même flux de cadence.',
+      case3:'<strong>IA locale :</strong> Ollama pour la classification des réponses et la post-édition, avec validation humaine.',
+      case4:'<strong>Panneau unique :</strong> taux de connexion, coût par rendez-vous, latence et erreurs en temps réel.',
+      case5:'<strong>Livraison rapide :</strong> du diagnostic au MVP en six jours, avec handover documenté.',
+      ctaTitle:'Cartographions votre prospection ?', ctaBody:'En 30 minutes je diagnostique l\'entonnoir actuel et renvoie une recommandation initiale d\'architecture d\'agents et de cadences, sans frais.',
+      ctaBtn:'Discuter sur WhatsApp', ctaSub:'Ou si vous préférez : <strong>flavioguedesmkt@gmail.com</strong> · +55 21 99971-9474',
+      footBrand:'Prospection B2B avec IA · Flávio Guedes'
+    }
+  };
+  var SUPPORTED = ['pt-BR','en','es','fr'];
+  function applyLang(lang){
+    if (SUPPORTED.indexOf(lang) < 0) lang = 'pt-BR';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n');
+      if (T[lang] && T[lang][k] != null) el.innerHTML = T[lang][k];
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-pill').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    try { localStorage.setItem('lang', lang); } catch(e){}
   }
+  document.querySelectorAll('.lang-pill').forEach(function(b){
+    b.addEventListener('click', function(){ applyLang(b.getAttribute('data-lang')); });
+  });
+  var saved;
+  try { saved = localStorage.getItem('lang'); } catch(e){}
+  applyLang(saved || 'pt-BR');
 })();
 </script>
-</body>
-</html>
+</body></html>
